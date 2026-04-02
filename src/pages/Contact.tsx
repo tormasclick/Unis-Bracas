@@ -1,199 +1,65 @@
 import { useState } from "react";
-import { Phone, Mail, MapPin, Clock, Send } from "lucide-react";
-import Layout from "@/components/Layout";
-import contactHero from "@/assets/contact-hero.jpg";
-
-const contactInfo = [
-  { icon: Phone, title: "Give Us A Call", details: ["+254 722 936335"] },
-  { icon: Mail, title: "Send Us A Message", details: ["info@unisbracas.com"] },
-  { icon: MapPin, title: "Office Location", details: ["Mogotio 16, Road, Westland, Nairobi, Kenya"] },
-  { icon: Clock, title: "Business Hours", details: ["Monday - Friday: 8:00 AM - 6:00 PM", "Saturday: 9:00 AM - 2:00 PM"] },
-];
-
-const subjects = [
-  "General Inquiry",
-  "Product Information",
-  "Export Services",
-  "Import Services",
-  "Partnership Opportunities",
-  "Other",
-];
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faPhone, faEnvelope, faMapMarkerAlt, faClock, faPaperPlane, faUser, faBuilding } from '@fortawesome/free-solid-svg-icons';
+import { motion } from "framer-motion";
+import nairobiSkyline from "@/assets/Nairobi_skyline_image_202604021404.jpeg";
 
 const Contact = () => {
-  const [form, setForm] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    company: "",
-    subject: "",
-    message: "",
-  });
-
-  const handleChange = (e: React.ChangeEvent<HTMLInputElement | HTMLTextAreaElement | HTMLSelectElement>) => {
-    setForm({ ...form, [e.target.name]: e.target.value });
-  };
+  const [formData, setFormData] = useState({ name: "", email: "", phone: "", company: "", message: "" });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+  const [isSubmitted, setIsSubmitted] = useState(false);
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    // Handle form submission
-    console.log("Form submitted:", form);
+    setIsSubmitting(true);
+    setTimeout(() => {
+      setIsSubmitting(false);
+      setIsSubmitted(true);
+      setFormData({ name: "", email: "", phone: "", company: "", message: "" });
+      setTimeout(() => setIsSubmitted(false), 3000);
+    }, 1500);
   };
 
   return (
-    <Layout>
-      {/* Hero */}
-      <section className="relative h-56 md:h-72 flex items-center justify-center">
-        <img src={contactHero} alt="Nairobi skyline" className="absolute inset-0 w-full h-full object-cover" width={1920} height={512} />
-        <div className="absolute inset-0 bg-foreground/60" />
-        <div className="relative z-10 text-center text-primary-foreground">
-          <h1 className="text-4xl md:text-5xl font-bold mb-2">Contact Us</h1>
-          <p className="text-lg opacity-90">Get in touch with our team</p>
+    <div className="min-h-screen">
+      <section className="relative h-[400px] flex items-center justify-center">
+        <img src={nairobiSkyline} alt="Nairobi Skyline" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Contact Us</h1>
+          <p className="text-lg max-w-2xl mx-auto px-4">Get in touch with our team for inquiries and partnerships</p>
         </div>
       </section>
 
-      {/* Contact Section */}
-      <section className="py-16 px-4">
-        <div className="max-w-7xl mx-auto grid lg:grid-cols-2 gap-12">
-          {/* Left - Get In Touch */}
-          <div>
-            <h2 className="text-3xl font-bold text-foreground mb-4">Get In Touch</h2>
-            <p className="text-muted-foreground mb-8">
-              We'd love to hear from you. Whether you have a question about our products,
-              services, pricing, or anything else, our team is ready to answer all your questions.
-            </p>
-
-            <div className="space-y-6">
-              {contactInfo.map((item) => (
-                <div key={item.title} className="flex items-start gap-4">
-                  <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center flex-shrink-0">
-                    <item.icon className="h-5 w-5 text-primary" />
-                  </div>
-                  <div>
-                    <h3 className="font-semibold text-foreground">{item.title}</h3>
-                    {item.details.map((d, i) => (
-                      <p key={i} className="text-muted-foreground text-sm">{d}</p>
-                    ))}
-                  </div>
-                </div>
-              ))}
-            </div>
-
-            {/* Map placeholder */}
-            <div className="mt-8 rounded-lg overflow-hidden h-48 bg-muted">
-              <iframe
-                title="Unis Bracas Location"
-                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d15955.27!2d36.78!3d-1.27!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMcKwMTYnMTIuMCJTIDM2wrA0Nic0OC4wIkU!5e0!3m2!1sen!2ske!4v1"
-                width="100%"
-                height="100%"
-                style={{ border: 0 }}
-                allowFullScreen
-                loading="lazy"
-                referrerPolicy="no-referrer-when-downgrade"
-              />
-            </div>
-          </div>
-
-          {/* Right - Form */}
-          <div className="bg-background border border-border rounded-xl p-8 shadow-sm">
-            <h2 className="text-2xl font-bold text-foreground mb-6">Send Us A Message</h2>
-            <form onSubmit={handleSubmit} className="space-y-5">
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">Full Name *</label>
-                <input
-                  type="text"
-                  name="fullName"
-                  placeholder="John Doe"
-                  required
-                  maxLength={100}
-                  value={form.fullName}
-                  onChange={handleChange}
-                  className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                />
+      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto px-4">
+          <div className="grid md:grid-cols-2 gap-12">
+            <motion.div initial={{ opacity: 0, x: -50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }}>
+              <h2 className="text-3xl font-bold mb-6">Get In Touch</h2>
+              <div className="space-y-6">
+                <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition"><div className="w-12 h-12 bg-gradient-to-br from-[#e69c34] to-[#d48a24] rounded-full flex items-center justify-center"><FontAwesomeIcon icon={faMapMarkerAlt} className="text-white text-xl" /></div><div><h3 className="font-semibold mb-1">Visit Us</h3><p className="text-gray-600">123 Business Street, Nairobi, Kenya</p></div></div>
+                <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition"><div className="w-12 h-12 bg-gradient-to-br from-[#e69c34] to-[#d48a24] rounded-full flex items-center justify-center"><FontAwesomeIcon icon={faPhone} className="text-white text-xl" /></div><div><h3 className="font-semibold mb-1">Call Us</h3><p className="text-gray-600">+254 722 936335</p></div></div>
+                <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition"><div className="w-12 h-12 bg-gradient-to-br from-[#e69c34] to-[#d48a24] rounded-full flex items-center justify-center"><FontAwesomeIcon icon={faEnvelope} className="text-white text-xl" /></div><div><h3 className="font-semibold mb-1">Email Us</h3><p className="text-gray-600">info@unisbracas.com</p></div></div>
+                <div className="flex items-start gap-4 p-4 bg-white rounded-xl shadow-sm hover:shadow-md transition"><div className="w-12 h-12 bg-gradient-to-br from-[#e69c34] to-[#d48a24] rounded-full flex items-center justify-center"><FontAwesomeIcon icon={faClock} className="text-white text-xl" /></div><div><h3 className="font-semibold mb-1">Working Hours</h3><p className="text-gray-600">Monday - Friday: 9:00 AM - 6:00 PM</p></div></div>
               </div>
+            </motion.div>
 
-              <div className="grid sm:grid-cols-2 gap-4">
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Email Address *</label>
-                  <input
-                    type="email"
-                    name="email"
-                    placeholder="john@example.com"
-                    required
-                    maxLength={255}
-                    value={form.email}
-                    onChange={handleChange}
-                    className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  />
-                </div>
-                <div>
-                  <label className="block text-sm font-medium text-foreground mb-1">Phone Number</label>
-                  <input
-                    type="tel"
-                    name="phone"
-                    placeholder="+254 123 456789"
-                    maxLength={20}
-                    value={form.phone}
-                    onChange={handleChange}
-                    className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                  />
-                </div>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">Company Name</label>
-                <input
-                  type="text"
-                  name="company"
-                  placeholder="Your Company"
-                  maxLength={100}
-                  value={form.company}
-                  onChange={handleChange}
-                  className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                />
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">Subject *</label>
-                <select
-                  name="subject"
-                  required
-                  value={form.subject}
-                  onChange={handleChange}
-                  className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground focus:outline-none focus:ring-2 focus:ring-primary/50"
-                >
-                  <option value="">Select a subject</option>
-                  {subjects.map((s) => (
-                    <option key={s} value={s}>{s}</option>
-                  ))}
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-sm font-medium text-foreground mb-1">Message *</label>
-                <textarea
-                  name="message"
-                  placeholder="Tell us about your inquiry..."
-                  required
-                  maxLength={1000}
-                  rows={5}
-                  value={form.message}
-                  onChange={handleChange}
-                  className="w-full border border-border rounded-md px-4 py-2.5 text-sm bg-background text-foreground placeholder:text-muted-foreground focus:outline-none focus:ring-2 focus:ring-primary/50 resize-none"
-                />
-              </div>
-
-              <button
-                type="submit"
-                className="w-full bg-primary text-primary-foreground py-3 rounded-md font-medium flex items-center justify-center gap-2 hover:opacity-90 transition"
-              >
-                <Send className="h-4 w-4" />
-                Send Message
-              </button>
-            </form>
+            <motion.div initial={{ opacity: 0, x: 50 }} whileInView={{ opacity: 1, x: 0 }} transition={{ duration: 0.6 }} viewport={{ once: true }} className="bg-white rounded-2xl shadow-xl p-8">
+              {isSubmitted ? (<div className="text-center py-12"><div className="w-20 h-20 bg-green-100 rounded-full flex items-center justify-center mx-auto mb-4"><FontAwesomeIcon icon={faPaperPlane} className="text-green-600 text-3xl" /></div><h3 className="text-2xl font-bold text-gray-800 mb-2">Message Sent!</h3><p className="text-gray-600">Thank you for contacting us. We'll get back to you soon.</p></div>) : (
+                <form onSubmit={handleSubmit} className="space-y-5">
+                  <div><label className="block text-gray-700 mb-2 font-medium"><FontAwesomeIcon icon={faUser} className="mr-2 text-[#e69c34]" /> Name *</label><input type="text" required value={formData.name} onChange={(e) => setFormData({...formData, name: e.target.value})} className="w-full px-5 py-3 border-2 border-gray-200 rounded-full focus:outline-none focus:border-[#e69c34] focus:ring-2 focus:ring-[#e69c34]/20 transition-all" placeholder="Your full name" /></div>
+                  <div><label className="block text-gray-700 mb-2 font-medium"><FontAwesomeIcon icon={faEnvelope} className="mr-2 text-[#e69c34]" /> Email *</label><input type="email" required value={formData.email} onChange={(e) => setFormData({...formData, email: e.target.value})} className="w-full px-5 py-3 border-2 border-gray-200 rounded-full focus:outline-none focus:border-[#e69c34] focus:ring-2 focus:ring-[#e69c34]/20 transition-all" placeholder="your@email.com" /></div>
+                  <div><label className="block text-gray-700 mb-2 font-medium"><FontAwesomeIcon icon={faPhone} className="mr-2 text-[#e69c34]" /> Phone *</label><input type="tel" required value={formData.phone} onChange={(e) => setFormData({...formData, phone: e.target.value})} className="w-full px-5 py-3 border-2 border-gray-200 rounded-full focus:outline-none focus:border-[#e69c34] focus:ring-2 focus:ring-[#e69c34]/20 transition-all" placeholder="+254 XXX XXX XXX" /></div>
+                  <div><label className="block text-gray-700 mb-2 font-medium"><FontAwesomeIcon icon={faBuilding} className="mr-2 text-[#e69c34]" /> Company</label><input type="text" value={formData.company} onChange={(e) => setFormData({...formData, company: e.target.value})} className="w-full px-5 py-3 border-2 border-gray-200 rounded-full focus:outline-none focus:border-[#e69c34] focus:ring-2 focus:ring-[#e69c34]/20 transition-all" placeholder="Your company name" /></div>
+                  <div><label className="block text-gray-700 mb-2 font-medium">Message *</label><textarea rows={4} required value={formData.message} onChange={(e) => setFormData({...formData, message: e.target.value})} className="w-full px-5 py-3 border-2 border-gray-200 rounded-2xl focus:outline-none focus:border-[#e69c34] focus:ring-2 focus:ring-[#e69c34]/20 transition-all" placeholder="Tell us about your inquiry..."></textarea></div>
+                  <button type="submit" disabled={isSubmitting} className="w-full bg-gradient-to-r from-[#e69c34] to-[#d48a24] hover:from-[#d48a24] hover:to-[#c07820] text-white py-3 rounded-full font-semibold transition-all transform hover:scale-105 shadow-lg flex items-center justify-center gap-2 disabled:opacity-50">{isSubmitting ? "Sending..." : "Send Message"} <FontAwesomeIcon icon={faPaperPlane} /></button>
+                </form>
+              )}
+            </motion.div>
           </div>
         </div>
       </section>
-    </Layout>
+    </div>
   );
 };
 

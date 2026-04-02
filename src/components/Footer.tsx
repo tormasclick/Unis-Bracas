@@ -1,68 +1,88 @@
 import { Link } from "react-router-dom";
-import { Phone, Mail, MapPin } from "lucide-react";
-import logo from "@/assets/logo.png";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faFacebook, faTwitter, faInstagram, faLinkedin } from '@fortawesome/free-brands-svg-icons';
+import { faPhone, faEnvelope, faMapMarkerAlt } from '@fortawesome/free-solid-svg-icons';
+import logo from "../assets/logo.png";
 
 const Footer = () => {
   return (
-    <footer className="bg-foreground text-secondary py-12">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+    <footer className="bg-gray-900 text-white pt-16 pb-8">
+      <div className="container mx-auto px-4">
+        <div className="grid md:grid-cols-4 gap-8 mb-12">
+          {/* Company Info - Logo only */}
           <div>
-            <div className="flex items-center gap-2 mb-4">
-              <img src={logo} alt="Unis Bracas" className="h-8 w-8" />
-              <span className="text-lg font-bold text-primary">Unis Bracas</span>
-            </div>
-            <p className="text-sm text-muted-foreground">
-              Premium agricultural import & export since 2020. Sustainability, Reliability,
-              Excellence in Global Trade.
+            <img 
+              src={logo} 
+              alt="Logo" 
+              className="h-16 w-auto object-contain mb-4"
+            />
+            <p className="text-gray-400 mb-4">
+              Premium agricultural products exporter and importer, connecting global markets with quality goods.
             </p>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Quick Links</h4>
-            <ul className="space-y-2 text-sm">
-              {["Home", "About Us", "Products", "Gallery", "Blog"].map((item) => (
-                <li key={item}>
-                  <Link to={item === "Home" ? "/" : `/${item.toLowerCase().replace(" ", "-")}`} className="text-muted-foreground hover:text-primary transition">
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Contact Us</h4>
-            <ul className="space-y-3 text-sm">
-              <li className="flex items-center gap-2 text-muted-foreground">
-                <Phone className="h-4 w-4 text-primary" />
-                +254 722 936335
-              </li>
-              <li className="flex items-center gap-2 text-muted-foreground">
-                <Mail className="h-4 w-4 text-primary" />
-                info@unisbracas.com
-              </li>
-              <li className="flex items-start gap-2 text-muted-foreground">
-                <MapPin className="h-4 w-4 text-primary mt-0.5" />
-                Mogotio 16, Road, Westland, Nairobi
-              </li>
-            </ul>
-          </div>
-
-          <div>
-            <h4 className="font-bold mb-4">Follow Us</h4>
-            <div className="flex gap-3">
-              {["Facebook", "Twitter", "LinkedIn", "Instagram"].map((social) => (
-                <a key={social} href="#" className="w-9 h-9 rounded-full bg-muted/20 flex items-center justify-center text-muted-foreground hover:text-primary hover:bg-muted/30 transition text-xs font-bold">
-                  {social[0]}
-                </a>
-              ))}
+            <div className="flex space-x-4">
+              <a href="#" className="text-gray-400 hover:text-[#e69c34] transition-colors">
+                <FontAwesomeIcon icon={faFacebook} size="lg" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-[#e69c34] transition-colors">
+                <FontAwesomeIcon icon={faTwitter} size="lg" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-[#e69c34] transition-colors">
+                <FontAwesomeIcon icon={faInstagram} size="lg" />
+              </a>
+              <a href="#" className="text-gray-400 hover:text-[#e69c34] transition-colors">
+                <FontAwesomeIcon icon={faLinkedin} size="lg" />
+              </a>
             </div>
+          </div>
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><Link to="/about" className="text-gray-400 hover:text-[#e69c34] transition-colors">About Us</Link></li>
+              <li><Link to="/products" className="text-gray-400 hover:text-[#e69c34] transition-colors">Products</Link></li>
+              <li><Link to="/exports" className="text-gray-400 hover:text-[#e69c34] transition-colors">Exports</Link></li>
+              <li><Link to="/imports" className="text-gray-400 hover:text-[#e69c34] transition-colors">Imports</Link></li>
+              <li><Link to="/shop" className="text-gray-400 hover:text-[#e69c34] transition-colors">Shop</Link></li>
+            </ul>
+          </div>
+
+          {/* Support */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Support</h3>
+            <ul className="space-y-2">
+              <li><Link to="/gallery" className="text-gray-400 hover:text-[#e69c34] transition-colors">Gallery</Link></li>
+              <li><Link to="/blog" className="text-gray-400 hover:text-[#e69c34] transition-colors">Blog</Link></li>
+              <li><Link to="/faqs" className="text-gray-400 hover:text-[#e69c34] transition-colors">FAQs</Link></li>
+              <li><Link to="/contact" className="text-gray-400 hover:text-[#e69c34] transition-colors">Contact</Link></li>
+            </ul>
+          </div>
+
+          {/* Contact Info */}
+          <div>
+            <h3 className="text-xl font-semibold mb-4">Contact Us</h3>
+            <ul className="space-y-3">
+              <li className="flex items-start space-x-3">
+                <FontAwesomeIcon icon={faMapMarkerAlt} className="text-[#e69c34] mt-1" />
+                <span className="text-gray-400">123 Business Street, Nairobi, Kenya</span>
+              </li>
+              <li className="flex items-center space-x-3">
+                <FontAwesomeIcon icon={faPhone} className="text-[#e69c34]" />
+                <span className="text-gray-400">+254 123 456 789</span>
+              </li>
+              <li className="flex items-center space-x-3">
+                <FontAwesomeIcon icon={faEnvelope} className="text-[#e69c34]" />
+                <span className="text-gray-400">info@unisbracas.com</span>
+              </li>
+            </ul>
           </div>
         </div>
 
-        <div className="border-t border-muted/20 mt-10 pt-6 text-center text-sm text-muted-foreground">
-          © 2026 Unis Bracas (UB Holdings). All rights reserved.
+        {/* Copyright */}
+        <div className="border-t border-gray-800 pt-8 text-center">
+          <p className="text-gray-400">
+            © 2026 Unis Bracas. All rights reserved.
+          </p>
         </div>
       </div>
     </footer>

@@ -1,117 +1,56 @@
 import { useState } from "react";
-import { ChevronDown, ChevronUp } from "lucide-react";
-import { Link } from "react-router-dom";
-import Layout from "@/components/Layout";
+import { motion, AnimatePresence } from "framer-motion";
+import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
+import { faQuestionCircle, faTruck, faCertificate, faPhone, faBox, faLeaf, faGlobe, faClock } from '@fortawesome/free-solid-svg-icons';
 import heroBg from "@/assets/hero-bg.jpg";
 
-interface FAQ {
-  question: string;
-  answer: string;
-}
-
-interface FAQSection {
-  title: string;
-  faqs: FAQ[];
-}
-
-const faqSections: FAQSection[] = [
-  {
-    title: "General",
-    faqs: [
-      { question: "What products does Unis Bracas export?", answer: "We export premium agricultural products including avocados (Hass & Fuerte), coffee (Arabica & Robusta), honey, cashew nuts, mango pulp, passion pulp, pineapples, fresh herbs, and premium quality meat cuts from Kenya, Tanzania, Uganda, Rwanda, and Burundi." },
-      { question: "What products does Unis Bracas import?", answer: "We import premium fruits including apples, oranges, grapes, and kiwi from trusted global suppliers in South Africa, Turkey, Egypt, Lebanon, New Zealand, and Chile." },
-      { question: "Which markets do you serve?", answer: "We serve markets across Europe, Middle East, Asia, China, India, and East Africa. Our distribution network reaches supermarkets, hotels, restaurants, and wholesalers." },
-    ],
-  },
-  {
-    title: "Ordering & Shipping",
-    faqs: [
-      { question: "How do I place an order?", answer: "You can place an order through our online platform, contact our dedicated account managers directly, or reach out via email at info@unisbracas.com. We offer flexible order sizes including sample orders." },
-      { question: "What are the shipping options?", answer: "We offer air freight (2-4 days) and sea freight (14-30 days). All shipments are temperature-controlled with full documentation support." },
-      { question: "Can I order samples before placing a bulk order?", answer: "Yes, we offer sample orders so you can evaluate the quality of our products before committing to bulk purchases." },
-      { question: "What are your payment terms?", answer: "We accept Letter of Credit (L/C) and Telegraphic Transfer (T/T). Flexible payment terms are available for established customers." },
-    ],
-  },
-  {
-    title: "Quality & Certifications",
-    faqs: [
-      { question: "What quality certifications do you have?", answer: "We hold GAP (Good Agricultural Practices), HACCP (Hazard Analysis Critical Control), and ISO 22000 (Food Safety Management) certifications." },
-      { question: "How do you ensure product quality?", answer: "We conduct regular field inspections, maintain full traceability from farm to market, and follow strict quality control processes at every stage." },
-      { question: "Do you offer organic products?", answer: "Yes, we support organic farming practices and can supply certified organic products upon request." },
-    ],
-  },
-  {
-    title: "Sustainability",
-    faqs: [
-      { question: "What sustainability practices do you follow?", answer: "We practice water conservation, eco-friendly packaging, integrated pest management, carbon footprint reduction, and support fair trade and community empowerment programs." },
-      { question: "Do you have a buy-back policy?", answer: "We work closely with local farming communities and have programs that support farmer empowerment and sustainable agricultural practices." },
-    ],
-  },
-  {
-    title: "Business Partnership",
-    faqs: [
-      { question: "Do you work with retailers and supermarkets?", answer: "Yes, we supply to major retail chains, supermarkets, hotels, restaurants, and wholesalers across East Africa and internationally." },
-      { question: "Can I become a distributor for your products?", answer: "Yes, we are always looking for reliable distribution partners. Contact us to discuss partnership opportunities." },
-      { question: "Do you offer flexible order sizes?", answer: "Yes, we accommodate various order sizes from sample quantities to large bulk orders, tailored to your business needs." },
-    ],
-  },
+const faqs = [
+  { q: "What products do you export?", a: "We export premium coffee, honey, avocados, cashews, mango pulp, pineapples, and other agricultural products from Kenya, Tanzania, and East Africa.", icon: faBox },
+  { q: "What products do you import?", a: "We import premium fruits including apples, oranges, grapes, and kiwi from South Africa, Egypt, Turkey, New Zealand, and Chile.", icon: faGlobe },
+  { q: "Do you offer international shipping?", a: "Yes, we ship to over 50 countries worldwide with both air and sea freight options. We handle all logistics and documentation.", icon: faTruck },
+  { q: "What quality certifications do you have?", a: "We are GAP, HACCP, and ISO 22000 certified, ensuring the highest quality standards. Our products are traceable from farm to customer.", icon: faCertificate },
+  { q: "How can I place an order?", a: "You can contact us through our contact form, email, or phone to discuss your requirements. Our team will provide you with a quote and shipping options.", icon: faPhone },
+  { q: "What are your minimum order quantities?", a: "Minimum order quantities vary by product. For exports, we typically require 1 container (20ft or 40ft). For imports, minimum orders start from 500kg.", icon: faBox },
+  { q: "Do you offer samples?", a: "Yes, we offer sample orders for potential customers. Sample quantities and pricing can be arranged with our sales team.", icon: faLeaf },
+  { q: "What payment terms do you accept?", a: "We accept Letter of Credit (L/C), Telegraphic Transfer (T/T), and flexible terms for established customers with good credit history.", icon: faClock },
 ];
 
-const AccordionItem = ({ faq }: { faq: FAQ }) => {
-  const [open, setOpen] = useState(false);
+const FAQs = () => {
+  const [openIndex, setOpenIndex] = useState<number | null>(null);
+
   return (
-    <div className="border border-border rounded-lg overflow-hidden">
-      <button
-        onClick={() => setOpen(!open)}
-        className="w-full flex items-center justify-between px-5 py-4 text-left font-medium text-sm hover:bg-secondary/50 transition"
-      >
-        {faq.question}
-        {open ? <ChevronUp className="h-4 w-4 text-primary flex-shrink-0" /> : <ChevronDown className="h-4 w-4 text-primary flex-shrink-0" />}
-      </button>
-      {open && (
-        <div className="px-5 pb-4 text-sm text-muted-foreground leading-relaxed">
-          {faq.answer}
+    <div className="min-h-screen">
+      <section className="relative h-[400px] flex items-center justify-center">
+        <img src={heroBg} alt="FAQs" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Frequently Asked Questions</h1>
+          <p className="text-lg max-w-2xl mx-auto px-4">Find answers to common questions about our services</p>
         </div>
-      )}
+      </section>
+
+      <section className="py-16 bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-3xl mx-auto px-4">
+          {faqs.map((faq, index) => (
+            <motion.div key={index} initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.05 }} viewport={{ once: true }} className="mb-4">
+              <motion.button onClick={() => setOpenIndex(openIndex === index ? null : index)} className="w-full text-left p-5 bg-white rounded-xl shadow-md hover:shadow-lg transition-all flex items-center gap-4 border border-gray-100" whileHover={{ scale: 1.02 }}>
+                <div className="w-12 h-12 bg-gradient-to-br from-[#e69c34] to-[#d48a24] rounded-full flex items-center justify-center text-white shadow-md">
+                  <FontAwesomeIcon icon={faq.icon} className="h-5 w-5" />
+                </div>
+                <h3 className="font-semibold text-lg flex-1">{faq.q}</h3>
+                <motion.div animate={{ rotate: openIndex === index ? 180 : 0 }} transition={{ duration: 0.3 }} className="w-6 h-6 rounded-full bg-gray-100 flex items-center justify-center">
+                  <svg className="w-4 h-4 text-[#e69c34]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" /></svg>
+                </motion.div>
+              </motion.button>
+              <AnimatePresence>
+                {openIndex === index && (<motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.3 }} className="overflow-hidden"><div className="p-6 bg-white rounded-xl mt-2 ml-4 border-l-4 border-[#e69c34] shadow-sm"><p className="text-gray-600 leading-relaxed">{faq.a}</p></div></motion.div>)}
+              </AnimatePresence>
+            </motion.div>
+          ))}
+        </div>
+      </section>
     </div>
   );
 };
-
-const FAQs = () => (
-  <Layout>
-    {/* Hero */}
-    <section className="relative h-48 md:h-56 flex items-center justify-center">
-      <img src={heroBg} alt="FAQs" className="absolute inset-0 w-full h-full object-cover" width={1920} height={800} />
-      <div className="absolute inset-0 bg-foreground/60" />
-      <div className="relative z-10 text-center text-primary-foreground">
-        <h1 className="text-3xl md:text-5xl font-bold">Frequently Asked Questions</h1>
-        <p className="mt-2 opacity-90">Find answers to common questions about our products and services</p>
-      </div>
-    </section>
-
-    {/* FAQ Sections */}
-    <section className="max-w-3xl mx-auto px-4 py-12">
-      {faqSections.map((section) => (
-        <div key={section.title} className="mb-10">
-          <h2 className="text-xl font-bold text-primary mb-4">{section.title}</h2>
-          <div className="space-y-3">
-            {section.faqs.map((faq) => (
-              <AccordionItem key={faq.question} faq={faq} />
-            ))}
-          </div>
-        </div>
-      ))}
-    </section>
-
-    {/* CTA */}
-    <section className="bg-foreground/90 py-16 text-center text-primary-foreground">
-      <h2 className="text-3xl font-bold text-primary">Still Have Questions?</h2>
-      <p className="mt-3 opacity-90">Our team is here to help. Contact us for personalized assistance.</p>
-      <Link to="/contact" className="inline-block mt-6 border-2 border-primary-foreground text-primary-foreground px-8 py-3 rounded-full font-medium hover:bg-primary-foreground hover:text-foreground transition">
-        Contact Us
-      </Link>
-    </section>
-  </Layout>
-);
 
 export default FAQs;

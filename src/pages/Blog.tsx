@@ -1,97 +1,57 @@
-import { ArrowRight, Calendar, User } from "lucide-react";
-import Layout from "@/components/Layout";
-import heroBg from "@/assets/hero-bg.jpg";
-import avocados from "@/assets/avocados.jpg";
-import coffee from "@/assets/coffee.jpg";
+import { useState } from "react";
+import { Calendar, User, ArrowRight } from "lucide-react";
+import { motion } from "framer-motion";
+import blogCity from "@/assets/blog-city.jpg";
 import blogSustainable from "@/assets/blog-sustainable.jpg";
-import honey from "@/assets/honey.jpg";
-import apples from "@/assets/apples.jpg";
 import blogWarehouse from "@/assets/blog-warehouse.jpg";
+import blogHero from "@/assets/Pineapple,_nuts,_apples,_202604021413.jpeg";
 
-interface BlogPost {
-  title: string;
-  excerpt: string;
-  img: string;
-  date: string;
-  author: string;
-  category: string;
-}
-
-const posts: BlogPost[] = [
-  { title: "The Rise of Kenyan Avocados in Global Markets", excerpt: "Discover how Kenyan Hass avocados have become a prized commodity in international trade, with exports reaching record highs.", img: avocados, date: "March 15, 2026", author: "Unis Bracas Team", category: "Market Insights" },
-  { title: "East African Coffee: A Journey Through Flavor Profiles", excerpt: "From the bold Tanzanian Arabica to Uganda's robust Robusta, explore the diverse world of East African coffee.", img: coffee, date: "March 10, 2026", author: "Unis Bracas Team", category: "Product Spotlight" },
-  { title: "Sustainable Farming: Our Commitment to the Environment", excerpt: "Learn about our sustainability practices, from water conservation to eco-friendly packaging initiatives.", img: blogSustainable, date: "March 5, 2026", author: "Unis Bracas Team", category: "Sustainability" },
-  { title: "The Sweet Story of West Pokot Honey", excerpt: "Discover the unique production process and nutritional benefits of our 100% natural honey from West Pokot.", img: honey, date: "February 28, 2026", author: "Unis Bracas Team", category: "Product Spotlight" },
-  { title: "Import Excellence: Bringing Global Fruits to East Africa", excerpt: "How we source premium apples, oranges, and grapes from around the world to serve local markets.", img: apples, date: "February 20, 2026", author: "Unis Bracas Team", category: "Business Updates" },
-  { title: "Quality Assurance: Our ISO 22000 Certification Journey", excerpt: "Behind the scenes of our quality control processes and international certifications.", img: blogWarehouse, date: "February 15, 2026", author: "Unis Bracas Team", category: "Company News" },
+const blogPosts = [
+  { id: 1, title: "The Future of Agricultural Exports in East Africa", excerpt: "Discover how East African countries are revolutionizing agricultural exports with innovative practices and sustainable farming methods. Learn about emerging trends and opportunities in the global market.", image: blogCity, date: "March 15, 2024", author: "John Mwangi", category: "Industry News", readTime: "5 min read" },
+  { id: 2, title: "Sustainable Farming Practices for Better Yields", excerpt: "Learn about the latest sustainable farming techniques that are helping farmers increase productivity while protecting the environment. From water conservation to organic farming methods.", image: blogSustainable, date: "March 10, 2024", author: "Sarah Kimani", category: "Sustainability", readTime: "4 min read" },
+  { id: 3, title: "Understanding Global Supply Chains", excerpt: "A comprehensive guide to navigating international supply chains and logistics for agricultural products. Tips for efficient distribution and quality control.", image: blogWarehouse, date: "March 5, 2024", author: "Michael Otieno", category: "Logistics", readTime: "6 min read" },
 ];
 
-const Blog = () => (
-  <Layout>
-    {/* Hero */}
-    <section className="relative h-48 md:h-56 flex items-center justify-center">
-      <img src={heroBg} alt="Blog" className="absolute inset-0 w-full h-full object-cover" width={1920} height={800} />
-      <div className="absolute inset-0 bg-foreground/60" />
-      <div className="relative z-10 text-center text-primary-foreground">
-        <h1 className="text-3xl md:text-5xl font-bold">Our Blog</h1>
-        <p className="mt-2 opacity-90">Insights, stories, and updates from Unis Bracas</p>
-      </div>
-    </section>
+const Blog = () => {
+  const [selectedCategory, setSelectedCategory] = useState("All");
+  const categories = ["All", "Industry News", "Sustainability", "Logistics"];
+  const filteredPosts = selectedCategory === "All" ? blogPosts : blogPosts.filter(post => post.category === selectedCategory);
+  const [selectedPost, setSelectedPost] = useState<typeof blogPosts[0] | null>(null);
 
-    {/* Posts Grid */}
-    <section className="max-w-7xl mx-auto px-4 py-12">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {posts.map((post) => (
-          <article key={post.title} className="bg-background border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
-            <div className="relative">
-              <img src={post.img} alt={post.title} className="w-full h-48 object-cover" loading="lazy" />
-              <span className="absolute top-3 left-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-medium">
-                {post.category}
-              </span>
-            </div>
-            <div className="p-5">
-              <h3 className="font-bold text-lg leading-snug">{post.title}</h3>
-              <p className="text-sm text-muted-foreground mt-2 line-clamp-3">{post.excerpt}</p>
-              <div className="flex items-center gap-4 mt-4 text-xs text-muted-foreground">
-                <span className="flex items-center gap-1">
-                  <Calendar className="h-3.5 w-3.5" /> {post.date}
-                </span>
-                <span className="flex items-center gap-1">
-                  <User className="h-3.5 w-3.5" /> {post.author}
-                </span>
+  return (
+    <div className="min-h-screen">
+      <section className="relative h-[400px] flex items-center justify-center">
+        <img src={blogHero} alt="Blog" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-black/60" />
+        <div className="relative z-10 text-center text-white">
+          <h1 className="text-4xl md:text-5xl font-bold mb-4">Our Blog</h1>
+          <p className="text-lg max-w-2xl mx-auto px-4">Latest news and insights from Unis Bracas</p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="flex flex-wrap justify-center gap-4 mb-12">
+          {categories.map(cat => (<button key={cat} onClick={() => setSelectedCategory(cat)} className={`px-6 py-2 rounded-full font-medium transition-colors ${selectedCategory === cat ? "bg-[#e69c34] text-white" : "bg-gray-100 text-gray-700 hover:bg-gray-200"}`}>{cat}</button>))}
+        </div>
+        
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+          {filteredPosts.map((post, index) => (
+            <motion.article key={post.id} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.1 }} className="bg-white rounded-xl overflow-hidden shadow-lg hover:shadow-xl transition-all cursor-pointer" onClick={() => setSelectedPost(post)}>
+              <img src={post.image} alt={post.title} className="w-full h-56 object-cover" />
+              <div className="p-6">
+                <div className="flex items-center gap-4 text-sm text-gray-500 mb-3"><span className="flex items-center gap-1"><Calendar className="h-4 w-4" />{post.date}</span><span className="flex items-center gap-1"><User className="h-4 w-4" />{post.author}</span></div>
+                <h3 className="text-xl font-semibold mb-2">{post.title}</h3>
+                <p className="text-gray-600 mb-4">{post.excerpt.substring(0, 100)}...</p>
+                <div className="flex justify-between items-center"><span className="text-sm text-[#e69c34] font-semibold">{post.readTime}</span><button className="text-[#e69c34] hover:text-[#d48a24] font-medium flex items-center gap-1">Read More <ArrowRight className="h-4 w-4" /></button></div>
               </div>
-              <button className="flex items-center gap-1 text-primary font-medium text-sm mt-4 hover:underline">
-                Read More <ArrowRight className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          </article>
-        ))}
+            </motion.article>
+          ))}
+        </div>
       </div>
 
-      {/* Pagination */}
-      <div className="flex justify-center gap-2 mt-12">
-        <button className="w-9 h-9 rounded-full bg-primary text-primary-foreground text-sm font-medium">1</button>
-        <button className="w-9 h-9 rounded-full bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80">2</button>
-        <button className="w-9 h-9 rounded-full bg-secondary text-foreground text-sm font-medium hover:bg-secondary/80">3</button>
-      </div>
-    </section>
-
-    {/* Newsletter CTA */}
-    <section className="bg-foreground/90 py-16 text-center text-primary-foreground">
-      <h2 className="text-3xl font-bold text-primary">Subscribe to Our Newsletter</h2>
-      <p className="mt-3 opacity-90">Stay updated with the latest news, product launches, and industry insights</p>
-      <div className="flex justify-center gap-3 mt-6 max-w-md mx-auto px-4">
-        <input
-          type="email"
-          placeholder="Enter your email"
-          className="flex-1 px-4 py-3 rounded-full bg-background text-foreground text-sm"
-        />
-        <button className="border-2 border-primary text-primary px-6 py-3 rounded-full font-medium hover:bg-primary hover:text-primary-foreground transition text-sm">
-          Subscribe
-        </button>
-      </div>
-    </section>
-  </Layout>
-);
+      {selectedPost && (<div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/80 overflow-y-auto" onClick={() => setSelectedPost(null)}><div className="relative bg-white rounded-2xl max-w-4xl w-full max-h-[90vh] overflow-y-auto" onClick={e => e.stopPropagation()}><div className="sticky top-0 bg-white p-4 border-b flex justify-between items-center"><h2 className="text-2xl font-bold">{selectedPost.title}</h2><button onClick={() => setSelectedPost(null)} className="text-gray-500 hover:text-gray-700 text-2xl">✕</button></div><img src={selectedPost.image} alt={selectedPost.title} className="w-full h-96 object-cover" /><div className="p-6"><div className="flex items-center gap-4 text-sm text-gray-500 mb-4"><span>📅 {selectedPost.date}</span><span>👤 {selectedPost.author}</span><span>⏱ {selectedPost.readTime}</span></div><p className="text-gray-700 leading-relaxed">{selectedPost.excerpt} Lorem ipsum dolor sit amet, consectetur adipiscing elit. Sed do eiusmod tempor incididunt ut labore et dolore magna aliqua. Ut enim ad minim veniam, quis nostrud exercitation ullamco laboris.</p></div></div></div>)}
+    </div>
+  );
+};
 
 export default Blog;

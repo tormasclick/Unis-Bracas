@@ -1,106 +1,95 @@
-import { ShoppingCart, Star, Truck, Sparkles, Zap } from "lucide-react";
-import Layout from "@/components/Layout";
-import heroBg from "@/assets/hero-bg.jpg";
-import apples from "@/assets/apples.jpg";
-import oranges from "@/assets/oranges.jpg";
-import grapes from "@/assets/grapes.jpg";
-import kiwi from "@/assets/kiwi.jpg";
-import avocados from "@/assets/avocados.jpg";
+import { useState } from "react";
+import { ShoppingCart, Plus, Minus } from "lucide-react";
+import { motion } from "framer-motion";
+import coffee from "@/assets/coffee.jpg";
 import honey from "@/assets/honey.jpg";
-import pineapples from "@/assets/pineapples.jpg";
-import mango from "@/assets/mango.jpg";
 import cashews from "@/assets/cashews.jpg";
+import InquiryModal from "@/components/InquiryModal";
 
-interface ShopProduct {
-  name: string;
-  img: string;
-  price: number;
-  oldPrice?: number;
-  rating: number;
-  category: string;
-  badge?: string;
-}
-
-const shopProducts: ShopProduct[] = [
-  { name: "Fresh Apples (1kg)", img: apples, price: 350, oldPrice: 450, rating: 4.8, category: "Fruits", badge: "Best Seller" },
-  { name: "Premium Oranges (1kg)", img: oranges, price: 280, oldPrice: 350, rating: 4.9, category: "Fruits", badge: "Fresh" },
-  { name: "Seedless Grapes (500g)", img: grapes, price: 420, oldPrice: 500, rating: 4.7, category: "Fruits", badge: "Premium" },
-  { name: "Fresh Kiwi Fruits (6pcs)", img: kiwi, price: 380, rating: 4.6, category: "Fruits" },
-  { name: "Hass Avocado (4pcs)", img: avocados, price: 320, oldPrice: 400, rating: 4.9, category: "Vegetables", badge: "Organic" },
-  { name: "Natural Honey (500g)", img: honey, price: 850, rating: 5, category: "Pantry", badge: "100% Pure" },
-  { name: "Fresh Pineapple", img: pineapples, price: 200, oldPrice: 250, rating: 4.8, category: "Fruits", badge: "Sweet" },
-  { name: "Tropical Mango (3pcs)", img: mango, price: 290, rating: 4.7, category: "Fruits", badge: "Juicy" },
-  { name: "Premium Cashew Nuts (250g)", img: cashews, price: 680, oldPrice: 750, rating: 4.9, category: "Nuts", badge: "Premium" },
+const shopProducts = [
+  { name: "Premium Coffee", img: coffee, price: "$29.99", unit: "1 kg bag", desc: "100% Arabica beans from Kenya" },
+  { name: "Organic Honey", img: honey, price: "$19.99", unit: "500g jar", desc: "Raw wildflower honey" },
+  { name: "Cashew Nuts", img: cashews, price: "$24.99", unit: "1 kg pack", desc: "Premium grade cashews" },
 ];
 
-const perks = [
-  { icon: Truck, title: "Free Delivery", desc: "On orders above KES 2,000" },
-  { icon: Sparkles, title: "Fresh Guarantee", desc: "100% fresh produce or money back" },
-  { icon: Zap, title: "Fast Delivery", desc: "Same-day delivery in Nairobi" },
-];
+const Shop = () => {
+  const [cart, setCart] = useState<{[key: string]: number}>({});
+  const [showInquiry, setShowInquiry] = useState(false);
+  const [selectedProduct, setSelectedProduct] = useState("");
 
-const Shop = () => (
-  <Layout>
-    {/* Hero */}
-    <section className="relative h-48 md:h-56 flex items-center justify-center">
-      <img src={heroBg} alt="Shop" className="absolute inset-0 w-full h-full object-cover" width={1920} height={800} />
-      <div className="absolute inset-0 bg-foreground/60" />
-      <div className="relative z-10 text-center text-primary-foreground">
-        <h1 className="text-3xl md:text-5xl font-bold">Shop Fresh Produce</h1>
-        <p className="mt-2 opacity-90">Premium quality fruits delivered to your doorstep</p>
-      </div>
-    </section>
+  const addToCart = (productName: string) => {
+    setCart(prev => ({ ...prev, [productName]: (prev[productName] || 0) + 1 }));
+  };
 
-    {/* Products Grid */}
-    <section className="max-w-7xl mx-auto px-4 py-12">
-      <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
-        {shopProducts.map((product) => (
-          <div key={product.name} className="bg-background border border-border rounded-2xl overflow-hidden shadow-sm hover:shadow-md transition">
-            <div className="relative">
-              <img src={product.img} alt={product.name} className="w-full h-52 object-cover" loading="lazy" />
-              {product.badge && (
-                <span className="absolute top-3 left-3 bg-primary text-primary-foreground px-3 py-1 rounded-full text-xs font-medium">
-                  {product.badge}
-                </span>
-              )}
-            </div>
-            <div className="p-5">
-              <div className="flex items-center justify-between text-sm text-muted-foreground mb-1">
-                <span className="flex items-center gap-1">
-                  <Star className="h-3.5 w-3.5 fill-primary text-primary" />
-                  {product.rating}
-                </span>
-                <span>{product.category}</span>
-              </div>
-              <h3 className="font-bold">{product.name}</h3>
-              <div className="flex items-center gap-2 mt-2">
-                <span className="text-lg font-bold text-primary">KES {product.price}</span>
-                {product.oldPrice && (
-                  <span className="text-sm text-muted-foreground line-through">KES {product.oldPrice}</span>
-                )}
-              </div>
-              <button className="w-full mt-4 bg-primary text-primary-foreground py-2.5 rounded-full font-medium flex items-center justify-center gap-2 hover:opacity-90 transition text-sm">
-                <ShoppingCart className="h-4 w-4" /> Add to Cart
-              </button>
+  const removeFromCart = (productName: string) => {
+    setCart(prev => {
+      const newCart = { ...prev };
+      if (newCart[productName] > 1) newCart[productName]--;
+      else delete newCart[productName];
+      return newCart;
+    });
+  };
+
+  const handleCheckout = () => {
+    setSelectedProduct(Object.keys(cart).join(", "));
+    setShowInquiry(true);
+  };
+
+  const totalItems = Object.values(cart).reduce((a, b) => a + b, 0);
+  const totalPrice = Object.entries(cart).reduce((total, [name, qty]) => {
+    const product = shopProducts.find(p => p.name === name);
+    return total + (product ? parseFloat(product.price.replace("$", "")) * qty : 0);
+  }, 0);
+
+  return (
+    <div className="min-h-screen">
+      <section className="relative h-[500px] flex items-center justify-center">
+        <img src={coffee} alt="Shop" className="absolute inset-0 w-full h-full object-cover" />
+        <div className="absolute inset-0 bg-gradient-to-r from-black/70 to-black/50" />
+        <div className="relative z-10 text-center text-white">
+          <motion.h1 initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6 }} className="text-5xl md:text-6xl font-bold mb-4">Our Shop</motion.h1>
+          <motion.p initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: 0.2 }} className="text-xl max-w-2xl mx-auto px-4">Premium agricultural products for wholesale purchase</motion.p>
+        </div>
+      </section>
+
+      <div className="max-w-7xl mx-auto px-4 py-12">
+        <div className="grid lg:grid-cols-3 gap-8">
+          <div className="lg:col-span-2">
+            <div className="grid md:grid-cols-2 gap-6">
+              {shopProducts.map((product, index) => (
+                <motion.div key={index} initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.6, delay: index * 0.1 }} className="bg-white rounded-xl overflow-hidden shadow-lg">
+                  <img src={product.img} alt={product.name} className="w-full h-56 object-cover" />
+                  <div className="p-6">
+                    <h3 className="text-xl font-semibold mb-2">{product.name}</h3>
+                    <p className="text-gray-600 text-sm mb-2">{product.desc}</p>
+                    <div className="flex justify-between items-center mb-4">
+                      <span className="text-2xl font-bold text-[#e69c34]">{product.price}</span>
+                      <span className="text-sm text-gray-500">/{product.unit}</span>
+                    </div>
+                    <button onClick={() => addToCart(product.name)} className="w-full bg-[#e69c34] hover:bg-[#d48a24] text-white py-2 rounded-full transition-colors flex items-center justify-center gap-2">Add to Cart <ShoppingCart className="h-4 w-4" /></button>
+                  </div>
+                </motion.div>
+              ))}
             </div>
           </div>
-        ))}
-      </div>
-    </section>
 
-    {/* Perks */}
-    <section className="border-t border-border py-12">
-      <div className="max-w-5xl mx-auto px-4 grid md:grid-cols-3 gap-8 text-center">
-        {perks.map((p) => (
-          <div key={p.title}>
-            <p.icon className="h-8 w-8 text-primary mx-auto mb-3" />
-            <h4 className="font-bold">{p.title}</h4>
-            <p className="text-sm text-muted-foreground mt-1">{p.desc}</p>
+          <div className="bg-gray-50 rounded-xl p-6 h-fit sticky top-24 shadow-lg">
+            <h3 className="text-xl font-bold mb-4">Your Cart ({totalItems} items)</h3>
+            {Object.entries(cart).length === 0 ? (<p className="text-gray-500 text-center py-8">Your cart is empty</p>) : (
+              <>
+                {Object.entries(cart).map(([name, qty]) => {
+                  const product = shopProducts.find(p => p.name === name);
+                  return (<div key={name} className="flex justify-between items-center mb-3 pb-3 border-b"><div><p className="font-semibold">{name}</p><p className="text-sm text-gray-600">{product?.price}</p></div><div className="flex items-center gap-2"><button onClick={() => removeFromCart(name)} className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300"><Minus className="h-4 w-4" /></button><span>{qty}</span><button onClick={() => addToCart(name)} className="w-8 h-8 bg-gray-200 rounded-full flex items-center justify-center hover:bg-gray-300"><Plus className="h-4 w-4" /></button></div></div>);
+                })}
+                <div className="mt-4 pt-4 border-t"><div className="flex justify-between mb-4"><span className="font-bold">Total:</span><span className="font-bold text-xl text-[#e69c34]">${totalPrice.toFixed(2)}</span></div><button onClick={handleCheckout} className="w-full bg-[#e69c34] hover:bg-[#d48a24] text-white py-3 rounded-full transition-colors">Proceed to Inquiry</button></div>
+              </>
+            )}
           </div>
-        ))}
+        </div>
       </div>
-    </section>
-  </Layout>
-);
+      <InquiryModal isOpen={showInquiry} onClose={() => setShowInquiry(false)} productName={selectedProduct} />
+    </div>
+  );
+};
 
 export default Shop;
