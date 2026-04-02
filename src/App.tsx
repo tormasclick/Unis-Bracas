@@ -12,6 +12,7 @@ import Shop from "./pages/Shop";
 import Gallery from "./pages/Gallery";
 import Blog from "./pages/Blog";
 import FAQs from "./pages/FAQs";
+import Contact from "./pages/Contact";
 import NotFound from "./pages/NotFound";
 
 const queryClient = new QueryClient();
