@@ -5,6 +5,8 @@ import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
 import { faTruck, faGlobe, faLeaf, faChartLine } from '@fortawesome/free-solid-svg-icons';
 import aboutWelcome from "../assets/about-welcome.jpg";
 import coffee from "../assets/coffee.jpg";
+import cashews from "../assets/cashews.jpg";
+import honey from "../assets/honey.jpg";
 
 const Index = () => {
   const features = [
@@ -18,10 +20,8 @@ const Index = () => {
     <div className="min-h-screen">
       <HeroSlider />
       
-      {/* Animated Stats Section */}
       <AnimatedStats />
 
-      {/* About Section */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <motion.div 
@@ -31,10 +31,7 @@ const Index = () => {
             viewport={{ once: true }}
             className="grid md:grid-cols-2 gap-12 items-center"
           >
-            <motion.div
-              whileHover={{ scale: 1.02 }}
-              transition={{ duration: 0.3 }}
-            >
+            <motion.div whileHover={{ scale: 1.02 }} transition={{ duration: 0.3 }}>
               <img src={aboutWelcome} alt="About Us" className="rounded-lg shadow-xl w-full" />
             </motion.div>
             <div>
@@ -60,7 +57,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Features Section */}
       <section className="py-20 bg-gray-50">
         <div className="container mx-auto px-4">
           <motion.div 
@@ -96,7 +92,6 @@ const Index = () => {
         </div>
       </section>
 
-      {/* Products Preview */}
       <section className="py-20 bg-white">
         <div className="container mx-auto px-4">
           <motion.div 
@@ -137,7 +132,7 @@ const Index = () => {
               viewport={{ once: true }}
               className="bg-white rounded-xl overflow-hidden shadow-lg"
             >
-              <img src="/src/assets/cashews.jpg" alt="Cashews" className="w-full h-64 object-cover" />
+              <img src={cashews} alt="Cashews" className="w-full h-64 object-cover" />
               <div className="p-6">
                 <h3 className="text-xl font-semibold mb-2">Premium Cashews</h3>
                 <p className="text-gray-600 mb-4">High-quality cashews from Kenya</p>
@@ -155,7 +150,7 @@ const Index = () => {
               viewport={{ once: true }}
               className="bg-white rounded-xl overflow-hidden shadow-lg"
             >
-              <img src="/src/assets/honey.jpg" alt="Honey" className="w-full h-64 object-cover" />
+              <img src={honey} alt="Honey" className="w-full h-64 object-cover" />
               <div className="p-6">
                 <h3 className="text-xl font-semibold mb-2">Pure Honey</h3>
                 <p className="text-gray-600 mb-4">Organic honey from wild flowers</p>
