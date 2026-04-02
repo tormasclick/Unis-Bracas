@@ -10,6 +10,10 @@ import 'swiper/css/effect-fade';
 import 'swiper/css/pagination';
 import 'swiper/css/navigation';
 
+// Import images
+import exportImage from '../assets/Agriculture_export_import_202604021255.jpeg';
+import importImage from '../assets/Man_agriculture_export_202604021259.jpeg';
+
 const HeroSlider = () => {
   const slides = [
     {
@@ -17,14 +21,14 @@ const HeroSlider = () => {
       title: "Premium Agricultural Exports",
       subtitle: "Global Trade Excellence",
       description: "Exporting premium agricultural products worldwide with quality assurance and reliability",
-      bgImage: "/src/assets/Agriculture_export_import_202604021255.jpeg",
+      bgImage: exportImage,
     },
     {
       id: 2,
       title: "Quality Imports",
       subtitle: "Bringing The Best To You",
       description: "Importing high-quality products from trusted global partners to meet your needs",
-      bgImage: "/src/assets/Man_agriculture_export_202604021259.jpeg",
+      bgImage: importImage,
     }
   ];
 
@@ -50,12 +54,11 @@ const HeroSlider = () => {
         {slides.map((slide, index) => (
           <SwiperSlide key={slide.id}>
             <div className="relative h-full w-full">
-              {/* Use img tag for better quality rendering */}
               <img 
                 src={slide.bgImage} 
                 alt={slide.title}
                 className="absolute inset-0 w-full h-full object-cover object-center"
-                style={{ imageRendering: 'auto' }}
+                loading="eager"
               />
               <div className="absolute inset-0 bg-gradient-to-br from-black/60 to-black/40" />
               
@@ -100,7 +103,6 @@ const HeroSlider = () => {
                     transition={{ duration: 0.6, delay: 0.8 }}
                     className="flex gap-4 justify-center flex-wrap"
                   >
-                    {/* Export Button */}
                     <motion.button 
                       whileHover={{ scale: 1.1, boxShadow: "0 10px 30px rgba(230,156,52,0.4)" }}
                       whileTap={{ scale: 0.95 }}
@@ -117,7 +119,6 @@ const HeroSlider = () => {
                       </motion.span>
                     </motion.button>
                     
-                    {/* Import Button */}
                     <motion.button 
                       whileHover={{ scale: 1.1, boxShadow: "0 10px 30px rgba(230,156,52,0.4)" }}
                       whileTap={{ scale: 0.95 }}
