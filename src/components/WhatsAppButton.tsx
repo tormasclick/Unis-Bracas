@@ -1,10 +1,15 @@
-import { FontAwesomeIcon } from '@fortawesome/react-fontawesome';
-import { faWhatsapp } from '@fortawesome/free-brands-svg-icons';
+import { FaWhatsapp } from 'react-icons/fa';
 import { motion } from 'framer-motion';
 
-const WhatsAppButton = () => {
-  const phoneNumber = "254722936335";
-  const message = "Hello! I'm interested in your agricultural products.";
+interface WhatsAppButtonProps {
+  phoneNumber?: string;
+  message?: string;
+}
+
+const WhatsAppButton = ({ 
+  phoneNumber = "254700000000", // Replace with actual number
+  message = "Hello! I'm interested in your services." 
+}: WhatsAppButtonProps) => {
   const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
 
   return (
@@ -12,17 +17,13 @@ const WhatsAppButton = () => {
       href={whatsappUrl}
       target="_blank"
       rel="noopener noreferrer"
-      initial={{ scale: 0 }}
-      animate={{ scale: 1 }}
-      whileHover={{ scale: 1.1 }}
-      whileTap={{ scale: 0.9 }}
-      className="fixed bottom-6 right-6 z-50 bg-green-500 text-white rounded-full p-4 shadow-lg hover:shadow-xl transition-all duration-300 flex items-center gap-2 group"
-      style={{ boxShadow: "0 4px 15px rgba(37, 211, 102, 0.3)" }}
+      whileHover={{ scale: 1.05 }}
+      whileTap={{ scale: 0.95 }}
+      className="fixed bottom-6 left-6 z-50 bg-green-500 text-white p-4 rounded-full shadow-2xl hover:shadow-3xl transition-all group"
+      style={{ boxShadow: '0 10px 25px -5px rgba(34, 197, 94, 0.4)' }}
     >
-      <FontAwesomeIcon icon={faWhatsapp} className="text-3xl" />
-      <span className="max-w-0 overflow-hidden group-hover:max-w-xs group-hover:ml-2 transition-all duration-300 whitespace-nowrap font-semibold">
-        Chat with us
-      </span>
+      <FaWhatsapp className="w-8 h-8 group-hover:scale-110 transition" />
+      <span className="absolute -top-2 -right-2 w-3 h-3 bg-green-300 rounded-full animate-ping"></span>
     </motion.a>
   );
 };

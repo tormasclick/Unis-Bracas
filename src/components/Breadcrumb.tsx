@@ -1,48 +1,40 @@
-import { Link, useLocation } from "react-router-dom";
-import { Home, ChevronRight } from "lucide-react";
-import { motion } from "framer-motion";
+import { Link, useLocation } from 'react-router-dom';
+import { FaHome, FaChevronRight } from 'react-icons/fa';
 
 const Breadcrumb = () => {
   const location = useLocation();
-  const pathnames = location.pathname.split("/").filter((x) => x);
-
-  if (pathnames.length === 0) return null;
+  const pathnames = location.pathname.split('/').filter(x => x);
 
   return (
-    <motion.div 
-      initial={{ opacity: 0, y: -20 }}
-      animate={{ opacity: 1, y: 0 }}
-      transition={{ duration: 0.5 }}
-      className="bg-white border-b border-gray-200 py-3 shadow-sm"
-    >
-      <div className="max-w-7xl mx-auto px-4">
-        <div className="flex items-center gap-2 text-sm">
-          <Link to="/" className="flex items-center gap-1 text-gray-600 hover:text-[#e69c34] transition-colors">
-            <Home className="h-4 w-4" />
-            <span>Home</span>
-          </Link>
-          
+    <nav className="bg-gradient-to-r from-gray-50 to-white rounded-lg p-4 mb-6 shadow-sm">
+      <div className="container mx-auto">
+        <ol className="flex items-center space-x-2 text-sm">
+          <li>
+            <Link to="/" className="text-gray-600 hover:text-green-600 transition flex items-center">
+              <FaHome className="mr-1" /> Home
+            </Link>
+          </li>
           {pathnames.map((name, index) => {
-            const routeTo = `/${pathnames.slice(0, index + 1).join("/")}`;
+            const routeTo = `/${pathnames.slice(0, index + 1).join('/')}`;
             const isLast = index === pathnames.length - 1;
             const displayName = name.charAt(0).toUpperCase() + name.slice(1);
             
             return (
-              <div key={name} className="flex items-center gap-2">
-                <ChevronRight className="h-4 w-4 text-gray-400" />
+              <li key={name} className="flex items-center">
+                <FaChevronRight className="text-gray-400 text-xs mx-2" />
                 {isLast ? (
-                  <span className="text-[#e69c34] font-semibold">{displayName}</span>
+                  <span className="text-green-600 font-semibold">{displayName}</span>
                 ) : (
-                  <Link to={routeTo} className="text-gray-600 hover:text-[#e69c34] transition-colors">
+                  <Link to={routeTo} className="text-gray-600 hover:text-green-600 transition">
                     {displayName}
                   </Link>
                 )}
-              </div>
+              </li>
             );
           })}
-        </div>
+        </ol>
       </div>
-    </motion.div>
+    </nav>
   );
 };
 
