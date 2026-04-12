@@ -3,12 +3,20 @@ import { HumanMessage, AIMessage, SystemMessage } from '@langchain/core/messages
 
 export { HumanMessage, AIMessage, SystemMessage };
 
-export const chatGroq = new ChatGroq({
-  apiKey: import.meta.env.VITE_GROQ_API_KEY,
-  model: 'llama-3.3-70b-versatile',
-  temperature: 0.7,
-  maxTokens: 512,
-});
+export const MODEL = 'llama-3.3-70b-versatile';
+
+// Lazily created — nothing instantiated at import time so a missing key
+// never crashes the module (and therefore never crashes the page).
+let _client: ChatGroq | null = null;
+
+export function getChatGroq(): ChatGroq | null {
+  const apiKey = import.meta.env.VITE_GROQ_API_KEY;
+  if (!apiKey) return null;
+  if (!_client) {
+    _client = new ChatGroq({ apiKey, model: MODEL, temperature: 0.7, maxTokens: 512 });
+  }
+  return _client;
+}
 
 export const SYSTEM_PROMPT = `You are a helpful trade assistant for Unis Bracas, a Kenyan agricultural trading company based in Nairobi, Kenya.
 

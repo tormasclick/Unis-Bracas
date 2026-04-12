@@ -1,6 +1,6 @@
 import { useState, useEffect, useRef, KeyboardEvent } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
-import { chatGroq, SYSTEM_PROMPT, HumanMessage, AIMessage, SystemMessage } from '@/lib/groq';
+import { getChatGroq, SYSTEM_PROMPT, HumanMessage, AIMessage, SystemMessage } from '@/lib/groq';
 
 type Role = 'user' | 'assistant';
 
@@ -10,11 +10,17 @@ type Message = {
   content: string;
 };
 
+const HAS_API_KEY = !!import.meta.env.VITE_GROQ_API_KEY;
+
+const NO_KEY_MESSAGE =
+  "Our AI assistant isn't configured yet.\n\nYou can still reach us directly:\n📧 trade@unisbracas.com\n💬 WhatsApp: +254722936335\n\nWe respond within 24 hours!";
+
 const WELCOME_MESSAGE: Message = {
   id: 'welcome',
   role: 'assistant',
-  content:
-    "Hello! I'm your AI trade assistant at Unis Bracas.\n\nWe specialize in:\n EXPORTING premium East African produce\n IMPORTING fresh fruits for the Kenyan market\n\n Unique advantage: Buy-back guarantee!\n\nHow can I assist you today?",
+  content: HAS_API_KEY
+    ? "Hello! I'm your AI trade assistant at Unis Bracas.\n\nWe specialize in:\n EXPORTING premium East African produce\n IMPORTING fresh fruits for the Kenyan market\n\n Unique advantage: Buy-back guarantee!\n\nHow can I assist you today?"
+    : NO_KEY_MESSAGE,
 };
 
 const QUICK_SUGGESTIONS = [
@@ -63,10 +69,21 @@ const ChatBot = () => {
 
     setMessages(prev => [...prev, userMessage, assistantMessage]);
     setInputValue('');
+
+    // No API key — reply immediately with contact details, no network call
+    const client = getChatGroq();
+    if (!client) {
+      setMessages(prev =>
+        prev.map(m =>
+          m.id === assistantId ? { ...m, content: NO_KEY_MESSAGE } : m
+        )
+      );
+      return;
+    }
+
     setIsLoading(true);
 
     try {
-      // Build LangChain message history (exclude the static welcome message)
       const history = messages
         .filter(m => m.id !== 'welcome')
         .map(m => (m.role === 'user' ? new HumanMessage(m.content) : new AIMessage(m.content)));
@@ -77,7 +94,7 @@ const ChatBot = () => {
         new HumanMessage(trimmed),
       ];
 
-      const stream = await chatGroq.stream(langchainMessages);
+      const stream = await client.stream(langchainMessages);
 
       for await (const chunk of stream) {
         const delta = typeof chunk.content === 'string' ? chunk.content : '';
@@ -180,7 +197,7 @@ const ChatBot = () => {
                 </div>
               ))}
 
-              {showSuggestions && (
+              {showSuggestions && HAS_API_KEY && (
                 <div className="space-y-2">
                   {QUICK_SUGGESTIONS.map((suggestion, idx) => (
                     <motion.button
@@ -200,29 +217,35 @@ const ChatBot = () => {
               <div ref={messagesEndRef} />
             </div>
 
-            {/* Input */}
-            <div className="border-t p-4 bg-white flex-shrink-0">
-              <div className="flex space-x-2">
-                <input
-                  ref={inputRef}
-                  type="text"
-                  value={inputValue}
-                  onChange={e => setInputValue(e.target.value)}
-                  onKeyDown={handleKeyDown}
-                  placeholder="Type your message..."
-                  disabled={isLoading}
-                  className="flex-1 px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500 text-sm disabled:opacity-50"
-                />
-                <button
-                  onClick={() => sendMessage(inputValue)}
-                  disabled={isLoading || !inputValue.trim()}
-                  className="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-full hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
-                >
-                  Send
-                </button>
+            {/* Input — hidden when no API key is configured */}
+            {HAS_API_KEY ? (
+              <div className="border-t p-4 bg-white flex-shrink-0">
+                <div className="flex space-x-2">
+                  <input
+                    ref={inputRef}
+                    type="text"
+                    value={inputValue}
+                    onChange={e => setInputValue(e.target.value)}
+                    onKeyDown={handleKeyDown}
+                    placeholder="Type your message..."
+                    disabled={isLoading}
+                    className="flex-1 px-4 py-2 border rounded-full focus:outline-none focus:ring-2 focus:ring-green-500 text-sm disabled:opacity-50"
+                  />
+                  <button
+                    onClick={() => sendMessage(inputValue)}
+                    disabled={isLoading || !inputValue.trim()}
+                    className="bg-gradient-to-r from-green-600 to-emerald-600 text-white px-4 py-2 rounded-full hover:shadow-lg transition disabled:opacity-50 disabled:cursor-not-allowed"
+                  >
+                    Send
+                  </button>
+                </div>
+                <p className="text-xs text-gray-400 text-center mt-2">✨ Buy-back guarantee | AI-powered assistant</p>
               </div>
-              <p className="text-xs text-gray-400 text-center mt-2">✨ Buy-back guarantee | AI-powered assistant</p>
-            </div>
+            ) : (
+              <div className="border-t p-4 bg-white flex-shrink-0 text-center">
+                <p className="text-xs text-gray-400">✨ Buy-back guarantee | Reach us anytime</p>
+              </div>
+            )}
           </motion.div>
         )}
       </AnimatePresence>

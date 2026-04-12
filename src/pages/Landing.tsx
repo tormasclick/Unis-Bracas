@@ -1,6 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
 import ChatBot from '../components/chatbot/ChatBot';
+import { ChatBotErrorBoundary } from '../components/chatbot/ChatBotErrorBoundary';
 import avocadosBg from '../assets/Avocados,_Pineapples,_Mango,_202604091544.jpeg';
 import applesImg from '../assets/apples.jpg';
 import orangesImg from '../assets/oranges.jpg';
@@ -405,7 +406,9 @@ const Landing = () => {
         </div>
       </div>
 
-      <ChatBot />
+      <ChatBotErrorBoundary>
+        <ChatBot />
+      </ChatBotErrorBoundary>
     </div>
   );
 };
