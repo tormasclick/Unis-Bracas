@@ -1,406 +1,271 @@
+import { useState } from 'react';
 import { useNavigate } from 'react-router-dom';
 import { motion } from 'framer-motion';
+import { FaWhatsapp, FaEnvelope, FaSearch } from 'react-icons/fa';
 import ChatBot from '../components/chatbot/ChatBot';
-import avocadosBg from '../assets/Avocados,_Pineapples,_Mango,_202604091544.jpeg';
-import applesImg from '../assets/apples.jpg';
-import orangesImg from '../assets/oranges.jpg';
-import grapesImg from '../assets/grapes.jpg';
-import avocadosImg from '../assets/avocados.jpg';
-import coffeeImg from '../assets/coffee.jpg';
-import pineapplesImg from '../assets/pineapples.jpg';
+import heroImage from '../assets/Unis_Bracas_agricultural_202604131629.jpeg';
+import logo from '../assets/logo.png';
 
 const Landing = () => {
   const navigate = useNavigate();
+  const [searchQuery, setSearchQuery] = useState('');
+  const [searchType, setSearchType] = useState('all');
+
+  const exportProducts = ['Avocados', 'Pineapples', 'Mango Pulp', 'Coffee', 'Honey', 'Cashews'];
+  const importProducts = ['Apples', 'Oranges', 'Grapes', 'Kiwi'];
+
+  const filteredExport = exportProducts.filter(p => p.toLowerCase().includes(searchQuery.toLowerCase()));
+  const filteredImport = importProducts.filter(p => p.toLowerCase().includes(searchQuery.toLowerCase()));
 
   return (
     <div className="min-h-screen">
-      {/* Hero Section with Parallax Background Image */}
+      {/* Hero Section with Better Overlay */}
       <div 
-        className="relative min-h-screen bg-cover bg-center bg-fixed"
+        className="relative h-[500px] md:h-[550px] bg-cover bg-center bg-no-repeat"
         style={{
-          backgroundImage: `linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.7)), url(${avocadosBg})`,
+          backgroundImage: `url(${heroImage})`,
           backgroundSize: 'cover',
-          backgroundAttachment: 'fixed'
+          backgroundPosition: 'center',
         }}
       >
-        <div className="relative z-10 min-h-screen flex flex-col items-center justify-center px-4">
-          {/* Animated Badge */}
+        {/* Better Black Overlay - Gradient for depth */}
+        <div className="absolute inset-0 bg-gradient-to-b from-black/70 via-black/60 to-black/70"></div>
+        
+        <div className="relative z-10 h-full flex flex-col items-center justify-center px-4">
           <motion.div
-            initial={{ opacity: 0, y: -50 }}
+            initial={{ opacity: 0, y: -30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8 }}
-            className="mb-8"
+            transition={{ duration: 0.6 }}
+            className="mb-6"
           >
-            <div className="bg-gradient-to-r from-amber-500 to-orange-500 text-white px-6 py-2 rounded-full text-sm font-semibold shadow-lg">
+            <div className="px-6 py-2 rounded-full text-sm font-semibold shadow-lg animate-pulse"
+                 style={{ background: 'linear-gradient(135deg, #368803, #d6a649)', color: 'white' }}>
               ⚡ Since 2020 • Excellence in Global Trade
             </div>
           </motion.div>
 
-          {/* Main Title */}
           <motion.h1
             initial={{ opacity: 0, scale: 0.9 }}
             animate={{ opacity: 1, scale: 1 }}
             transition={{ duration: 0.8, delay: 0.2 }}
-            className="text-6xl md:text-7xl lg:text-8xl font-bold text-white text-center mb-6"
+            className="text-5xl md:text-7xl lg:text-8xl font-bold text-white text-center mb-4"
+            style={{ textShadow: '2px 2px 4px rgba(0,0,0,0.5)' }}
           >
             Unis Bracas
           </motion.h1>
 
-          {/* What We Do - Clear Message */}
           <motion.div
             initial={{ opacity: 0, y: 30 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-            className="text-center mb-12"
+            transition={{ duration: 0.8, delay: 0.3 }}
+            className="text-center mb-8"
           >
-            <p className="text-2xl md:text-3xl text-green-300 font-semibold mb-3">
-              Premium Horticulture Trade Specialists
-            </p>
-            <p className="text-xl md:text-2xl text-white/90 max-w-3xl mx-auto">
-              We <span className="text-green-400 font-bold">EXPORT</span> East Africa's Finest Produce & 
-              <span className="text-orange-400 font-bold"> IMPORT</span> Premium Fruits for the Kenyan Market
+            <p className="text-xl md:text-2xl text-white/95 max-w-3xl mx-auto">
+              Premium Horticulture <span style={{ color: '#d6a649' }} className="font-bold">Export</span> & 
+              <span style={{ color: '#d6a649' }} className="font-bold"> Import</span> Specialists
             </p>
           </motion.div>
 
-          {/* Fancy Call to Action Buttons */}
+          {/* Navigation Cards */}
           <motion.div
             initial={{ opacity: 0, y: 50 }}
             animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.8, delay: 0.6 }}
-            className="flex flex-col md:flex-row gap-6 max-w-4xl w-full mx-auto"
+            transition={{ duration: 0.8, delay: 0.5 }}
+            className="flex flex-row gap-4 max-w-2xl w-full mx-auto px-4 mb-8"
           >
-            {/* Export CTA - Green Theme */}
             <motion.button
-              whileHover={{ scale: 1.05, y: -10 }}
+              whileHover={{ scale: 1.05, y: -5 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/export')}
-              className="group relative overflow-hidden rounded-2xl shadow-2xl flex-1"
+              className="group relative flex-1 overflow-hidden rounded-2xl shadow-2xl"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-green-600 to-emerald-600 opacity-95"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-green-500 to-emerald-500 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-              <div className="relative p-8 text-white text-center">
-                <div className="text-7xl mb-4 transform group-hover:scale-110 transition-transform duration-300">📦</div>
-                <h2 className="text-3xl font-bold mb-3">WE EXPORT</h2>
-                <p className="text-lg mb-2">From East Africa to the World</p>
-                <div className="flex flex-wrap justify-center gap-2 mb-4 text-sm">
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🥑 Avocados</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🍍 Pineapples</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">☕ Coffee</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🍯 Honey</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🥜 Cashews</span>
-                </div>
-                <div className="inline-flex items-center gap-2 bg-white/20 px-6 py-2 rounded-full group-hover:bg-white group-hover:text-green-600 transition-all duration-300">
-                  <span className="font-semibold">Explore Export Services</span>
-                  <span className="text-xl group-hover:translate-x-1 transition-transform">→</span>
+              <div className="absolute inset-0" style={{ background: '#368803' }}></div>
+              <div className="absolute inset-0" style={{ background: '#2a6d02', transform: 'translateY(100%)' }} className="group-hover:translate-y-0 transition-transform duration-500"></div>
+              <div className="relative p-4 md:p-6 text-white text-center">
+                <div className="text-4xl md:text-5xl mb-2 transform group-hover:scale-110 transition-transform duration-300">📦</div>
+                <h2 className="text-lg md:text-xl font-bold">Export With Us</h2>
+                <p className="text-xs md:text-sm text-green-100 mt-1">From East Africa → Global</p>
+                <div className="mt-3 inline-flex items-center gap-1 text-sm group-hover:gap-2 transition-all">
+                  <span>Get Started</span>
+                  <span className="text-lg">→</span>
                 </div>
               </div>
             </motion.button>
 
-            {/* Import CTA - Orange Theme */}
             <motion.button
-              whileHover={{ scale: 1.05, y: -10 }}
+              whileHover={{ scale: 1.05, y: -5 }}
               whileTap={{ scale: 0.98 }}
               onClick={() => navigate('/import')}
-              className="group relative overflow-hidden rounded-2xl shadow-2xl flex-1"
+              className="group relative flex-1 overflow-hidden rounded-2xl shadow-2xl"
             >
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-500 to-orange-600 opacity-95"></div>
-              <div className="absolute inset-0 bg-gradient-to-r from-orange-400 to-orange-500 transform translate-y-full group-hover:translate-y-0 transition-transform duration-500"></div>
-              <div className="relative p-8 text-white text-center">
-                <div className="text-7xl mb-4 transform group-hover:scale-110 transition-transform duration-300">🚚</div>
-                <h2 className="text-3xl font-bold mb-3">WE IMPORT</h2>
-                <p className="text-lg mb-2">For the Kenyan Market</p>
-                <div className="flex flex-wrap justify-center gap-2 mb-4 text-sm">
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🍎 Apples</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🍊 Oranges</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🍇 Grapes</span>
-                  <span className="bg-white/20 px-3 py-1 rounded-full">🥝 Kiwi</span>
-                </div>
-                <div className="inline-flex items-center gap-2 bg-white/20 px-6 py-2 rounded-full group-hover:bg-white group-hover:text-orange-600 transition-all duration-300">
-                  <span className="font-semibold">Explore Import Services</span>
-                  <span className="text-xl group-hover:translate-x-1 transition-transform">→</span>
+              <div className="absolute inset-0" style={{ background: '#d6a649' }}></div>
+              <div className="absolute inset-0" style={{ background: '#c0953a', transform: 'translateY(100%)' }} className="group-hover:translate-y-0 transition-transform duration-500"></div>
+              <div className="relative p-4 md:p-6 text-white text-center">
+                <div className="text-4xl md:text-5xl mb-2 transform group-hover:scale-110 transition-transform duration-300">🚚</div>
+                <h2 className="text-lg md:text-xl font-bold">Import With Us</h2>
+                <p className="text-xs md:text-sm text-amber-100 mt-1">World → Kenyan Market</p>
+                <div className="mt-3 inline-flex items-center gap-1 text-sm group-hover:gap-2 transition-all">
+                  <span>Get Started</span>
+                  <span className="text-lg">→</span>
                 </div>
               </div>
             </motion.button>
           </motion.div>
 
-          {/* Key Features Badges */}
+          {/* Fancy Intelligent Search with Filter */}
           <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.8, delay: 0.8 }}
-            className="flex flex-wrap justify-center gap-4 mt-16"
+            initial={{ opacity: 0, y: 30 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, delay: 0.7 }}
+            className="w-full max-w-2xl mx-auto px-4"
           >
-            <div className="bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 text-white text-sm">
-              ✨ Buy-back Guarantee
-            </div>
-            <div className="bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 text-white text-sm">
-              🌱 Ethical Sourcing
-            </div>
-            <div className="bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 text-white text-sm">
-              ❄️ Cold Chain Logistics
-            </div>
-            <div className="bg-white/10 backdrop-blur-md px-5 py-2 rounded-full border border-white/20 text-white text-sm">
-              🏆 100% Quality Guarantee
-            </div>
-          </motion.div>
-
-          {/* Scroll Indicator */}
-          <motion.div
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ delay: 1, duration: 1 }}
-            className="absolute bottom-8 left-1/2 transform -translate-x-1/2"
-          >
-            <div className="animate-bounce">
-              <div className="w-6 h-10 border-2 border-white rounded-full flex justify-center">
-                <div className="w-1 h-3 bg-white rounded-full mt-2 animate-pulse"></div>
+            <div className="bg-white/10 backdrop-blur-md rounded-2xl p-4 border border-white/20">
+              <div className="flex gap-2 mb-3">
+                <button
+                  onClick={() => setSearchType('all')}
+                  className={`px-4 py-1 rounded-full text-sm transition ${searchType === 'all' ? 'bg-green-600 text-white' : 'bg-white/20 text-white'}`}
+                >
+                  All Products
+                </button>
+                <button
+                  onClick={() => setSearchType('export')}
+                  className={`px-4 py-1 rounded-full text-sm transition ${searchType === 'export' ? 'bg-green-600 text-white' : 'bg-white/20 text-white'}`}
+                >
+                  Export
+                </button>
+                <button
+                  onClick={() => setSearchType('import')}
+                  className={`px-4 py-1 rounded-full text-sm transition ${searchType === 'import' ? 'bg-green-600 text-white' : 'bg-white/20 text-white'}`}
+                >
+                  Import
+                </button>
               </div>
+              <div className="relative">
+                <FaSearch className="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400" />
+                <input
+                  type="text"
+                  placeholder="Search products like 'Avocados', 'Apples', 'Coffee'..."
+                  value={searchQuery}
+                  onChange={(e) => setSearchQuery(e.target.value)}
+                  className="w-full pl-10 pr-4 py-3 rounded-xl bg-white text-gray-800 placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-green-500"
+                />
+              </div>
+              {searchQuery && (
+                <div className="mt-3 text-white text-sm">
+                  {searchType !== 'import' && filteredExport.length > 0 && (
+                    <div><strong>Export:</strong> {filteredExport.join(', ')}</div>
+                  )}
+                  {searchType !== 'export' && filteredImport.length > 0 && (
+                    <div className="mt-1"><strong>Import:</strong> {filteredImport.join(', ')}</div>
+                  )}
+                  {filteredExport.length === 0 && filteredImport.length === 0 && (
+                    <div className="text-amber-300">No products found matching "{searchQuery}"</div>
+                  )}
+                </div>
+              )}
             </div>
           </motion.div>
         </div>
       </div>
 
-      {/* Floating Stats Section */}
-      <div className="relative -mt-20 z-20 container mx-auto px-4">
-        <motion.div
-          initial={{ opacity: 0, y: 50 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6 }}
-          className="bg-white rounded-2xl shadow-2xl p-8 grid grid-cols-2 md:grid-cols-4 gap-8"
-        >
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600">2020</div>
-            <div className="text-gray-500">Year Founded</div>
+      {/* Stats Section */}
+      <div className="py-12" style={{ background: 'white' }}>
+        <div className="container mx-auto px-4">
+          <div className="grid grid-cols-2 md:grid-cols-4 gap-6 max-w-4xl mx-auto">
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold" style={{ color: '#368803' }}>2020</div>
+              <p className="text-sm text-gray-500">Year Founded</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold" style={{ color: '#368803' }}>15+</div>
+              <p className="text-sm text-gray-500">Countries Served</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold" style={{ color: '#368803' }}>50+</div>
+              <p className="text-sm text-gray-500">Farm Partners</p>
+            </div>
+            <div className="text-center">
+              <div className="text-3xl md:text-4xl font-bold" style={{ color: '#368803' }}>100%</div>
+              <p className="text-sm text-gray-500">Satisfaction</p>
+            </div>
           </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600">15+</div>
-            <div className="text-gray-500">Countries Served</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600">50+</div>
-            <div className="text-gray-500">Farm Partners</div>
-          </div>
-          <div className="text-center">
-            <div className="text-4xl font-bold text-green-600">100%</div>
-            <div className="text-gray-500">Satisfaction</div>
-          </div>
-        </motion.div>
+        </div>
       </div>
 
-      {/* Featured Products Preview */}
-      <div className="py-20 bg-gray-50">
+      {/* About Us Preview Card */}
+      <div className="bg-gradient-to-br from-gray-50 to-white py-16">
         <div className="container mx-auto px-4">
           <motion.div
-            initial={{ opacity: 0 }}
-            whileInView={{ opacity: 1 }}
+            initial={{ opacity: 0, y: 30 }}
+            whileInView={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.6 }}
-            className="text-center mb-12"
+            className="max-w-5xl mx-auto"
           >
-            <h2 className="text-4xl font-bold mb-4">Our Premium Products</h2>
-            <p className="text-xl text-gray-600">Sourced from the finest farms across the globe</p>
+            <div className="bg-white rounded-3xl shadow-2xl overflow-hidden">
+              <div className="grid md:grid-cols-2">
+                <div className="p-8 md:p-10 text-white" style={{ background: 'linear-gradient(135deg, #368803, #2a6d02)' }}>
+                  <div className="mb-4">
+                    <img src={logo} alt="Logo" className="h-12 w-auto bg-white rounded-lg p-1" />
+                  </div>
+                  <h3 className="text-2xl md:text-3xl font-bold mb-3">About Unis Bracas</h3>
+                  <p className="text-green-100 mb-4">Sustainability • Reliability • Excellence in Global Trade</p>
+                  <div className="space-y-2 text-sm">
+                    <p>✓ Founded in 2020 in Nairobi, Kenya</p>
+                    <p>✓ Premium agricultural import-export specialists</p>
+                    <p>✓ Connecting East Africa to global markets</p>
+                    <p>✓ Unique buy-back guarantee for unsold products</p>
+                  </div>
+                  <button 
+                    onClick={() => navigate('/about')}
+                    className="mt-6 bg-white px-6 py-2 rounded-full font-semibold hover:shadow-lg transition inline-flex items-center gap-2 group"
+                    style={{ color: '#368803' }}
+                  >
+                    Learn More About Us 
+                    <span className="group-hover:translate-x-1 transition">→</span>
+                  </button>
+                </div>
+                <div className="p-8 md:p-10">
+                  <h4 className="text-xl font-bold mb-4" style={{ color: '#368803' }}>Why Global Partners Trust Us</h4>
+                  <div className="space-y-4">
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm" style={{ background: '#368803' }}>✓</div>
+                      <div><strong>Ethical Sourcing</strong><p className="text-sm text-gray-500">Direct from farmers, fair trade practices</p></div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm" style={{ background: '#368803' }}>✓</div>
+                      <div><strong>Buy-Back Guarantee</strong><p className="text-sm text-gray-500">Protection for unsold fresh products</p></div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm" style={{ background: '#368803' }}>✓</div>
+                      <div><strong>Cold Chain Logistics</strong><p className="text-sm text-gray-500">Temperature-controlled supply chain</p></div>
+                    </div>
+                    <div className="flex items-start gap-3">
+                      <div className="w-8 h-8 rounded-full flex items-center justify-center flex-shrink-0 text-white text-sm" style={{ background: '#368803' }}>✓</div>
+                      <div><strong>Quality Certified</strong><p className="text-sm text-gray-500">GlobalG.A.P. & HACCP certified</p></div>
+                    </div>
+                  </div>
+                </div>
+              </div>
+            </div>
           </motion.div>
-
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6">
-            {/* Export Products */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.1 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/export')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={avocadosImg} alt="Fresh Avocados" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Fresh Avocados</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-600">Export</span>
-                </div>
-                <p className="text-gray-500 text-sm">Kenya • Hass, Fuerte varieties</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.2 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/export')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={pineapplesImg} alt="Sweet Pineapples" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Sweet Pineapples</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-600">Export</span>
-                </div>
-                <p className="text-gray-500 text-sm">Kenya, Uganda • MD2, Sweet Gold</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.3 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/export')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={coffeeImg} alt="Premium Coffee" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Premium Coffee</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-600">Export</span>
-                </div>
-                <p className="text-gray-500 text-sm">Kenya, Rwanda • Arabica</p>
-              </div>
-            </motion.div>
-
-            {/* Import Products */}
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.4 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/import')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={applesImg} alt="Fresh Apples" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Fresh Apples</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-orange-100 text-orange-600">Import</span>
-                </div>
-                <p className="text-gray-500 text-sm">South Africa, Turkey</p>
-              </div>
-            </motion.div>
-          </div>
-
-          {/* Second Row of Products */}
-          <div className="grid md:grid-cols-2 lg:grid-cols-4 gap-6 mt-6">
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.5 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/import')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={orangesImg} alt="Fresh Oranges" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Fresh Oranges</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-orange-100 text-orange-600">Import</span>
-                </div>
-                <p className="text-gray-500 text-sm">South Africa, Egypt</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.6 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/import')}
-            >
-              <div className="h-48 overflow-hidden">
-                <img src={grapesImg} alt="Fresh Grapes" className="w-full h-full object-cover group-hover:scale-110 transition duration-500" />
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Fresh Grapes</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-orange-100 text-orange-600">Import</span>
-                </div>
-                <p className="text-gray-500 text-sm">South Africa, Egypt, Lebanon</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.7 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/import')}
-            >
-              <div className="h-48 overflow-hidden bg-gradient-to-br from-orange-100 to-orange-200 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-2">🥝</div>
-                  <p className="text-gray-600">Kiwi Image</p>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Fresh Kiwi</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-orange-100 text-orange-600">Import</span>
-                </div>
-                <p className="text-gray-500 text-sm">New Zealand, Chile</p>
-              </div>
-            </motion.div>
-
-            <motion.div
-              initial={{ opacity: 0, y: 30 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              transition={{ delay: 0.8 }}
-              whileHover={{ y: -10 }}
-              className="bg-white rounded-xl shadow-lg overflow-hidden group cursor-pointer"
-              onClick={() => navigate('/export')}
-            >
-              <div className="h-48 overflow-hidden bg-gradient-to-br from-amber-100 to-amber-200 flex items-center justify-center">
-                <div className="text-center">
-                  <div className="text-6xl mb-2">🍯</div>
-                  <p className="text-gray-600">Honey Image</p>
-                </div>
-              </div>
-              <div className="p-4">
-                <div className="flex justify-between items-center mb-2">
-                  <h3 className="font-bold text-lg">Pokot Honey</h3>
-                  <span className="text-xs px-2 py-1 rounded-full bg-green-100 text-green-600">Export</span>
-                </div>
-                <p className="text-gray-500 text-sm">Kenya • Organic Cactus Honey</p>
-              </div>
-            </motion.div>
-          </div>
         </div>
       </div>
 
-      {/* Final CTA Banner */}
-      <div className="bg-gradient-to-r from-green-600 to-emerald-600 py-16">
+      {/* Improved CTA Section */}
+      <div className="py-16 text-white" style={{ background: 'linear-gradient(135deg, #1a1a1a, #2a2a2a)' }}>
         <div className="container mx-auto px-4 text-center">
-          <h3 className="text-3xl md:text-4xl font-bold text-white mb-4">
-            Ready to Grow Your Business?
-          </h3>
-          <p className="text-green-100 mb-8 text-lg">
-            Join hands with Unis Bracas for reliable, quality agricultural trade
-          </p>
+          <h3 className="text-3xl md:text-4xl font-bold mb-4">Ready to Export or Import with Us?</h3>
+          <p className="text-gray-300 mb-8 text-lg max-w-2xl mx-auto">Join hands with Unis Bracas for reliable, quality agricultural trade</p>
           <div className="flex flex-wrap justify-center gap-4">
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => navigate('/export')}
-              className="bg-white text-green-600 px-8 py-3 rounded-full font-semibold shadow-lg hover:shadow-xl transition-all"
-            >
-              Start Exporting →
-            </motion.button>
-            <motion.button
-              whileHover={{ scale: 1.05 }}
-              whileTap={{ scale: 0.95 }}
-              onClick={() => navigate('/import')}
-              className="bg-transparent border-2 border-white text-white px-8 py-3 rounded-full font-semibold hover:bg-white hover:text-green-600 transition-all"
-            >
-              Start Importing →
-            </motion.button>
+            <a href="/export" className="px-8 py-3 rounded-full font-semibold hover:shadow-xl transition inline-flex items-center gap-2 text-white" style={{ background: '#368803' }}>
+              Export with Us →
+            </a>
+            <a href="/import" className="px-8 py-3 rounded-full font-semibold hover:shadow-xl transition inline-flex items-center gap-2 text-white" style={{ background: '#d6a649' }}>
+              Import with Us →
+            </a>
+            <a href="https://wa.me/254722936335" target="_blank" className="px-8 py-3 rounded-full font-semibold hover:shadow-xl transition inline-flex items-center gap-2 text-white" style={{ background: '#25D366' }}>
+              <FaWhatsapp /> Partner Enquiry
+            </a>
           </div>
         </div>
       </div>

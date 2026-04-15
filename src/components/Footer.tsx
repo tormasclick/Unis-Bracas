@@ -1,14 +1,17 @@
 import { Link } from 'react-router-dom';
 import { FaFacebook, FaTwitter, FaLinkedin, FaInstagram, FaEnvelope, FaPhone, FaMapMarkerAlt } from 'react-icons/fa';
+import logo from '../assets/logo.png';
 
 const Footer = () => {
   return (
-    <footer className="bg-gray-900 text-white mt-20">
+    <footer className="text-white" style={{ background: '#1a1a1a' }}>
       <div className="container mx-auto px-4 py-12">
         <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
-          {/* Company Info */}
           <div>
-            <h3 className="text-2xl font-bold mb-4 bg-gradient-to-r from-green-400 to-emerald-400 bg-clip-text text-transparent">Unis Bracas</h3>
+            <div className="flex items-center gap-3 mb-4">
+              <img src={logo} alt="Unis Bracas Logo" className="h-12 w-auto bg-white rounded-lg p-1" />
+              <h3 className="text-2xl font-bold" style={{ color: '#d6a649' }}>Unis Bracas</h3>
+            </div>
             <p className="text-gray-400 mb-4">Premium horticulture export & import specialists since 2020.</p>
             <div className="flex space-x-4">
               <a href="#" className="text-gray-400 hover:text-green-400 transition"><FaFacebook size={20} /></a>
@@ -18,34 +21,32 @@ const Footer = () => {
             </div>
           </div>
 
-          {/* Quick Links */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Quick Links</h4>
+            <h4 className="text-lg font-semibold mb-4" style={{ color: '#d6a649' }}>Quick Links</h4>
             <ul className="space-y-2">
               <li><Link to="/" className="text-gray-400 hover:text-green-400 transition">Home</Link></li>
+              <li><Link to="/about" className="text-gray-400 hover:text-green-400 transition">About Us</Link></li>
               <li><Link to="/export" className="text-gray-400 hover:text-green-400 transition">Export Services</Link></li>
               <li><Link to="/import" className="text-gray-400 hover:text-green-400 transition">Import Services</Link></li>
-              <li><Link to="/about" className="text-gray-400 hover:text-green-400 transition">About Us</Link></li>
+              <li><Link to="/gallery" className="text-gray-400 hover:text-green-400 transition">Gallery</Link></li>
+              <li><Link to="/blog" className="text-gray-400 hover:text-green-400 transition">Blog</Link></li>
             </ul>
           </div>
 
-          {/* Products */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Products</h4>
+            <h4 className="text-lg font-semibold mb-4" style={{ color: '#d6a649' }}>Legal</h4>
             <ul className="space-y-2">
-              <li><Link to="/export#products" className="text-gray-400 hover:text-green-400 transition">Export Products</Link></li>
-              <li><Link to="/import#products" className="text-gray-400 hover:text-green-400 transition">Import Products</Link></li>
-              <li><Link to="/import#shop" className="text-gray-400 hover:text-green-400 transition">Shop Online</Link></li>
+              <li><Link to="/terms" className="text-gray-400 hover:text-green-400 transition">Terms & Conditions</Link></li>
+              <li><Link to="/privacy" className="text-gray-400 hover:text-green-400 transition">Privacy Policy</Link></li>
             </ul>
           </div>
 
-          {/* Contact Info */}
           <div>
-            <h4 className="text-lg font-semibold mb-4">Contact</h4>
+            <h4 className="text-lg font-semibold mb-4" style={{ color: '#d6a649' }}>Contact</h4>
             <ul className="space-y-3">
-              <li className="flex items-center gap-3 text-gray-400"><FaMapMarkerAlt /> Nairobi, Kenya</li>
-              <li className="flex items-center gap-3 text-gray-400"><FaPhone /> +254 700 000 000</li>
-              <li className="flex items-center gap-3 text-gray-400"><FaEnvelope /> trade@unisbracas.com</li>
+              <li className="flex items-center gap-3 text-gray-400"><FaMapMarkerAlt style={{ color: '#368803' }} /> Mogotio 16 Road, Westlands, Nairobi</li>
+              <li className="flex items-center gap-3 text-gray-400"><FaPhone style={{ color: '#368803' }} /> +254 722 936335</li>
+              <li className="flex items-center gap-3 text-gray-400"><FaEnvelope style={{ color: '#368803' }} /> info@unisbracas.com</li>
             </ul>
           </div>
         </div>

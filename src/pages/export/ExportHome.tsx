@@ -5,7 +5,6 @@ import {
   FaArrowUp
 } from 'react-icons/fa';
 import Breadcrumb from '../../components/Breadcrumb';
-import Footer from '../../components/Footer';
 
 import avocadosImg from '../../assets/avocados.jpg';
 import pineapplesImg from '../../assets/pineapples.jpg';
@@ -19,7 +18,6 @@ const ExportHome = () => {
   const [openFaq, setOpenFaq] = useState(null);
   const [showBackToTop, setShowBackToTop] = useState(false);
 
-  // Show/hide back to top button
   if (typeof window !== 'undefined') {
     window.addEventListener('scroll', () => {
       setShowBackToTop(window.scrollY > 300);
@@ -78,14 +76,13 @@ const ExportHome = () => {
               <div className={`w-12 h-12 bg-${item.color}-100 rounded-full flex items-center justify-center mx-auto mb-3`}>
                 <div className={`text-${item.color}-600 text-xl`}>{item.icon}</div>
               </div>
-              <h3 className="font-bold">{item.name}</h3>
+              <h3 className="font-bold text-sm">{item.name}</h3>
               <p className="text-xs text-gray-500 mt-1">Click to explore</p>
             </a>
           ))}
         </div>
       </div>
 
-      {/* Main Content */}
       <div className="container mx-auto px-4 py-12">
         {/* Market Potential */}
         <div className="bg-amber-50 border-l-4 border-orange-500 p-6 rounded-lg mb-12">
@@ -118,7 +115,7 @@ const ExportHome = () => {
           
           <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
             {filteredProducts.map((p, i) => (
-              <div key={i} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition">
+              <div key={i} className="bg-white rounded-xl shadow-lg overflow-hidden hover:shadow-xl transition group">
                 <img src={p.image} className="w-full h-48 object-cover" />
                 <div className="p-4">
                   <div className="flex items-center gap-2 mb-2">
@@ -128,7 +125,7 @@ const ExportHome = () => {
                   <p className="text-gray-600 text-sm"><strong>Origin:</strong> {p.origin}</p>
                   <p className="text-gray-600 text-sm"><strong>Varieties:</strong> {p.varieties}</p>
                   <p className="text-gray-600 text-sm mb-3"><strong>Season:</strong> {p.season}</p>
-                  <a href="#enquire" className="block bg-green-600 text-white text-center py-2 rounded-lg hover:bg-green-700">Enquire Now →</a>
+                  <a href="#enquire" className="block text-white text-center py-2 rounded-lg transition" style={{ background: '#368803' }}>Enquire Now →</a>
                 </div>
               </div>
             ))}
@@ -181,20 +178,16 @@ const ExportHome = () => {
         <div id="enquire" className="text-center bg-white rounded-2xl shadow-xl p-8">
           <h2 className="text-3xl font-bold mb-4">Ready to Export?</h2>
           <p className="text-gray-600 mb-6">Get competitive pricing and detailed product information</p>
-          <a href="https://wa.me/254700000000?text=I'm%20interested%20in%20your%20EXPORT%20services" target="_blank" className="bg-green-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-green-700 inline-flex items-center gap-2">
+          <a href="https://wa.me/254700000000?text=I'm%20interested%20in%20your%20EXPORT%20services" target="_blank" className="text-white px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2" style={{ background: '#368803' }}>
             <FaWhatsapp /> Export Enquiry →
           </a>
         </div>
       </div>
 
-      <Footer />
 
       {/* Back to Top Button */}
       {showBackToTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-24 right-6 bg-green-600 text-white p-3 rounded-full shadow-lg hover:bg-green-700 transition z-50"
-        >
+        <button onClick={scrollToTop} className="fixed bottom-24 right-6 text-white p-3 rounded-full shadow-lg transition z-50" style={{ background: '#368803' }}>
           <FaArrowUp className="text-xl" />
         </button>
       )}

@@ -4,7 +4,6 @@ import {
   FaStore, FaChevronDown, FaChevronUp, FaShoppingCart, FaArrowUp
 } from 'react-icons/fa';
 import Breadcrumb from '../../components/Breadcrumb';
-import Footer from '../../components/Footer';
 
 import applesImg from '../../assets/apples.jpg';
 import orangesImg from '../../assets/oranges.jpg';
@@ -106,7 +105,7 @@ const ImportHome = () => {
           </div>
         </div>
 
-        {/* Bulk Products Section with Search - Same style as Export */}
+        {/* Bulk Products Section */}
         <div id="products" className="mb-16">
           <div className="flex flex-col md:flex-row justify-between items-center mb-8 gap-4">
             <h2 className="text-3xl font-bold flex items-center gap-2">
@@ -143,7 +142,7 @@ const ImportHome = () => {
                     <p className="text-gray-600 text-sm"><strong>Origin:</strong> {p.origin}</p>
                     <p className="text-gray-600 text-sm"><strong>Varieties:</strong> {p.varieties}</p>
                     <p className="text-gray-600 text-sm mb-3"><strong>Packaging:</strong> {p.packaging}</p>
-                    <a href="#enquire" className="block bg-orange-600 text-white text-center py-2 rounded-lg hover:bg-orange-700 transition">
+                    <a href="#enquire" className="block text-white text-center py-2 rounded-lg transition" style={{ background: '#d6a649' }}>
                       Bulk Enquiry →
                     </a>
                   </div>
@@ -153,7 +152,7 @@ const ImportHome = () => {
           )}
         </div>
 
-        {/* Shop Section - Right after Products with Two CTAs */}
+        {/* Shop Section */}
         <div id="shop" className="mb-16">
           <h2 className="text-3xl font-bold mb-8 text-center flex items-center justify-center gap-2">
             <FaShoppingCart className="text-green-600" /> Shop Small Quantities (Retail)
@@ -173,16 +172,14 @@ const ImportHome = () => {
                   </div>
                   <p className="text-gray-600 text-sm"><strong>Origin:</strong> {p.origin}</p>
                   <p className="text-green-600 font-bold text-lg mt-2">KES {p.price} / {p.unit}</p>
-                  
-                  {/* Two CTAs for Shop */}
                   <div className="flex gap-2 mt-3">
                     <a href="#enquire" 
                        onClick={() => openWhatsApp(p, 'retail')}
-                       className="flex-1 bg-green-600 text-white text-center py-2 rounded-lg hover:bg-green-700 transition text-sm flex items-center justify-center gap-1">
+                       className="flex-1 text-white text-center py-2 rounded-lg transition text-sm flex items-center justify-center gap-1" style={{ background: '#368803' }}>
                       <FaWhatsapp className="text-sm" /> Buy Now
                     </a>
                     <button 
-                      onClick={() => alert('Checkout will be available with WooCommerce integration soon! For now, please use "Buy Now" to order via WhatsApp.')}
+                      onClick={() => alert('Checkout will be available with WooCommerce integration soon!')}
                       className="flex-1 bg-gray-100 text-gray-700 py-2 rounded-lg hover:bg-gray-200 transition text-sm">
                       Add to Cart
                     </button>
@@ -251,17 +248,16 @@ const ImportHome = () => {
         <div id="enquire" className="text-center bg-white rounded-2xl shadow-xl p-8">
           <h2 className="text-3xl font-bold mb-4">Need Bulk Order?</h2>
           <p className="text-gray-600 mb-6">Contact our import team for wholesale pricing and large quantity orders</p>
-          <a href="https://wa.me/254700000000?text=I'm%20interested%20in%20bulk%20IMPORT%20order" target="_blank" className="bg-orange-600 text-white px-8 py-3 rounded-full font-semibold hover:bg-orange-700 inline-flex items-center gap-2">
+          <a href="https://wa.me/254700000000?text=I'm%20interested%20in%20bulk%20IMPORT%20order" target="_blank" className="text-white px-8 py-3 rounded-full font-semibold inline-flex items-center gap-2" style={{ background: '#d6a649' }}>
             <FaWhatsapp /> Bulk Enquiry →
           </a>
         </div>
       </div>
 
-      <Footer />
 
       {/* Back to Top Button */}
       {showBackToTop && (
-        <button onClick={scrollToTop} className="fixed bottom-24 right-6 bg-orange-600 text-white p-3 rounded-full shadow-lg hover:bg-orange-700 transition z-50 animate-bounce">
+        <button onClick={scrollToTop} className="fixed bottom-24 right-6 text-white p-3 rounded-full shadow-lg transition z-50" style={{ background: '#d6a649' }}>
           <FaArrowUp className="text-xl" />
         </button>
       )}
